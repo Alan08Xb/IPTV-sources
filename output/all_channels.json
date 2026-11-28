@@ -4351,7 +4351,7 @@
   },
   {
     "name": ".black (576p)",
-    "url": "http://s1.merlive.am/black/index.m3u8",
+    "url": "http://stream.mcquack.net/263/index.m3u8",
     "logo": "https://i.imgur.com/Q4A6ci4.png",
     "group": "Entertainment",
     "source": "collected",
@@ -11577,6 +11577,17 @@
     "source_priority": 2
   },
   {
+    "name": "Atlantico Television (1080p)",
+    "url": "https://live.atlanticotelevision.com/hls/hi/index.m3u8",
+    "logo": "https://i.imgur.com/JB5QkAw.png",
+    "group": "News",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Atlas (480p)",
     "url": "https://cdn.whiplash.cc/whiplash-atlas/index.m3u8",
     "logo": "https://whiplash.cc/assets/img/channels/atlas.png",
@@ -17297,6 +17308,17 @@
     "source_priority": 2
   },
   {
+    "name": "BRT 1 (1080p)",
+    "url": "https://edge.kuzeykibrissmart.tv/brt1hd/bant1/chunks.m3u8",
+    "logo": "https://i.imgur.com/gOPAi2c.png",
+    "group": "Undefined",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "BRTV (Indonesia) (720p)",
     "url": "https://5bf7b725107e5.streamlock.net/brtv/brtv/playlist.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/id/1/1f/Logo_BRTV.png",
@@ -21158,6 +21180,17 @@
     "source_priority": 2
   },
   {
+    "name": "CanalCosta (1080p)",
+    "url": "https://5f71743aa95e4.streamlock.net:1936/CanalcostaTV/endirecto/playlist.m3u8",
+    "logo": "https://i.imgur.com/ap4FmYb.png",
+    "group": "Undefined",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Canalda 26 HD [Not 24/7]",
     "url": "https://canalda.rgradio.net:3084/live/canaldalive.m3u8",
     "logo": "https://canaldahd.com/wp-content/uploads/2023/03/cropped-canaldahdlogo-1.png",
@@ -21884,8 +21917,8 @@
     "source_priority": 2
   },
   {
-    "name": "Cartoon Network Latin America Brazil (720p) [Geo-blocked]",
-    "url": "http://15.204.246.24:8080/CartoonNetworkHD/index.m3u8",
+    "name": "Cartoon Network Latin America Brazil",
+    "url": "https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/tracks-v1a1/mono.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png",
     "group": "Animation;Kids",
     "source": "collected",
@@ -28534,8 +28567,8 @@
     "source_priority": 2
   },
   {
-    "name": "Crime + Investigation Polsat (576i)",
-    "url": "http://92.114.85.87:8015/play/a00d/index.m3u8",
+    "name": "Crime + Investigation Polsat (1080p)",
+    "url": "http://185.227.34.179:8080/ci_polsat_hd/index.m3u8",
     "logo": "https://i.imgur.com/kSZCvah.png",
     "group": "Entertainment",
     "source": "collected",
@@ -29162,7 +29195,7 @@
   },
   {
     "name": "Curiosity NOW EN (1080p)",
-    "url": "https://amg00170-amg00170c4-samsung-gb-4232.playouts.now.amagi.tv/playlist.m3u8",
+    "url": "https://eafbca58.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/U2VsZWN0VFZfQ3VyaW9zaXR5Tk9XVVNfSExT/playlist.m3u8",
     "logo": "https://i.imgur.com/gJ9eMaG.png",
     "group": "Documentary",
     "source": "collected",
@@ -29953,8 +29986,8 @@
     "source_priority": 2
   },
   {
-    "name": "DAZN F1",
-    "url": "https://tvorb.net/ZTV/6918-live.m3u8",
+    "name": "DAZN F1 (1080p)",
+    "url": "http://45.134.141.161:2200/ARG/Formula_1_HD/index.m3u8",
     "logo": "https://i.imgur.com/yFCr5XX.png",
     "group": "Sports",
     "source": "collected",
@@ -33024,7 +33057,7 @@
   {
     "name": "DreamWorks Channel Asia (1080p)",
     "url": "http://nmk.ioapk.com:5050/4gtv-live017/index.m3u8",
-    "logo": "",
+    "logo": "https://i.imgur.com/mZnH8ep.png",
     "group": "Animation",
     "source": "collected",
     "region": "other",
@@ -35641,7 +35674,7 @@
   },
   {
     "name": "ESPN 5 Latin America (1080p)",
-    "url": "https://barinaslive1.boldmss.com/ESPN_5/ESPN_5.isml/ESPN_5.m3u8",
+    "url": "http://181.78.12.119:16123/play/ch19/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/ESPN_5_logo.svg/960px-ESPN_5_logo.svg.png",
     "group": "Sports",
     "source": "collected",
@@ -37048,7 +37081,7 @@
     "source_priority": 2
   },
   {
-    "name": "EWTN (United States) Spain & Latin America (720p)",
+    "name": "EWTN (United States) Latin America (720p)",
     "url": "https://cdn3.wowza.com/1/SmVrQmZCUXZhVDgz/b3J3MFJv/hls/live/playlist.m3u8",
     "logo": "https://play-lh.googleusercontent.com/3716tvZCgzpIt-X1giV8jKwCdC8zwOI4eMUfO_ETWzNX6eGKIi2RiUK9a_fr6BCzjw",
     "group": "Religious",
@@ -37070,8 +37103,8 @@
     "source_priority": 2
   },
   {
-    "name": "EWTN Espana",
-    "url": "https://cdn3.wowza.com/1/SmVrQmZCUXZhVDgz/b3J3MFJv/hls/q6xkg9py/480/chunklist.m3u8",
+    "name": "EWTN Espana (1080p)",
+    "url": "https://1211313014.rsc.cdn77.org/1211313014/index.m3u8",
     "logo": "https://i.imgur.com/KvpMbkd.png",
     "group": "Religious",
     "source": "collected",
@@ -37807,6 +37840,17 @@
     "source_priority": 2
   },
   {
+    "name": "Fast Sports 1 (1080p)",
+    "url": "http://s7.merlive.am/Fastsports/index.m3u8",
+    "logo": "https://i.imgur.com/VmaYUcq.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Fast TV (720p)",
     "url": "https://live-manifest.production-public.tubi.io/live/e7be5ad5-9044-4151-95d4-a9aae10ab0a5/playlist.m3u8",
     "logo": "https://us1-prod-images.disco-api.com/2020/7/13/4f26aaf2-a993-480d-9675-0d501fb8d86f.png?bf=0&f=png&p=true&q=85&w=250",
@@ -38020,6 +38064,17 @@
     "url": "https://edge-f.swagit.com/live/fernandinabeachfl/live-1-a/playlist.m3u8",
     "logo": "https://i.imgur.com/9UfyekJ.png",
     "group": "Legislative",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FEVA TV (1080p)",
+    "url": "https://d3c1w351ahk83d.cloudfront.net/scheduler/scheduleMaster/416.m3u8",
+    "logo": "https://i.imgur.com/QSi0YTS.png",
+    "group": "Entertainment",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -38548,6 +38603,17 @@
     "url": "https://media.finest.tv/hls/live.m3u8",
     "logo": "https://i.imgur.com/1uoP10V.png",
     "group": "Music",
+    "source": "collected",
+    "region": "usa",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FINTECH.TV (1080p)",
+    "url": "https://ftv247iovescdn1.fintech.tv/hls/main.m3u8",
+    "logo": "https://i.imgur.com/r4gzSAM.png",
+    "group": "Business",
     "source": "collected",
     "region": "usa",
     "category": "综合",
@@ -40418,6 +40484,17 @@
     "url": "https://budapest-cache-1.antik.sk/live/test_galaxy_4_atk_1200/playlist.m3u8",
     "logo": "https://i.imgur.com/fTG99xh.png",
     "group": "General",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Galicia TV America (480p)",
+    "url": "http://200.59.191.177:8000/play/a0p7/index.m3u8",
+    "logo": "https://i.imgur.com/s59AaqG.png",
+    "group": "General;Public",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -42968,7 +43045,7 @@
   {
     "name": "H!t Music Channel (Romania) (576i)",
     "url": "http://91.235.165.117:8001/play/a01e/index.m3u8",
-    "logo": "https://i.imgur.com/sqC2hqV.png",
+    "logo": "https://static.wikia.nocookie.net/logopedia/images/8/88/H%21T_Music_Channel_%282013%29.svg/revision/latest?cb=20210206133912",
     "group": "Music",
     "source": "collected",
     "region": "usa",
@@ -43347,6 +43424,17 @@
     "source": "collected",
     "region": "other",
     "category": "影视",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Hard Knocks (1080p) [Not 24/7]",
+    "url": "https://d3uyzhwvmemdyf.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/HardKnocks-SportsTribal/121.m3u8",
+    "logo": "https://i.imgur.com/nt9B6jx.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
   },
@@ -45848,6 +45936,17 @@
     "source_priority": 2
   },
   {
+    "name": "Humor Mill (1080p)",
+    "url": "https://du1gyxfing4ke.cloudfront.net/scheduler/scheduleMaster/152.m3u8",
+    "logo": "https://i.imgur.com/e5W91v2.png",
+    "group": "Comedy",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Hunan Economy Channel",
     "url": "https://p8.vzan.com/slowlive/415983998730568937/live.m3u8",
     "logo": "https://www.tvchinese.net/uploads/tv/hnjs.jpg",
@@ -46774,7 +46873,7 @@
   {
     "name": "Impact TV Dance (1080p)",
     "url": "https://online.tvimpact.live/hls/dancetv.m3u8",
-    "logo": "https://i.imgur.com/G5mNdpE.png",
+    "logo": "https://ritsatv.ru/files/poster/medium/900491.webp",
     "group": "Music",
     "source": "collected",
     "region": "usa",
@@ -51437,7 +51536,7 @@
   },
   {
     "name": "Kinouzhas (1080p)",
-    "url": "http://s1.merlive.am/Kinoujas/index.m3u8",
+    "url": "http://s7.merlive.am/Kinoujas/index.m3u8",
     "logo": "https://i.imgur.com/mAcAAQF.png",
     "group": "Movies",
     "source": "collected",
@@ -52910,8 +53009,8 @@
     "source_priority": 2
   },
   {
-    "name": "La Nuova TV (720p)",
-    "url": "https://5dcabf026b188.streamlock.net/lanuovatvbas/livestream/playlist.m3u8",
+    "name": "La Nuova TV (1080p)",
+    "url": "https://play.video.serverroom.net/lanuovatvbas/livestream/playlist.m3u8",
     "logo": "https://i.imgur.com/OHMv86A.png",
     "group": "General",
     "source": "collected",
@@ -55575,7 +55674,7 @@
     "name": "M3U World 4K (1080p)",
     "url": "https://m3uworld4k.paid4k.workers.dev/index.m3u8",
     "logo": "https://i.imgur.com/9V6lrgV.png",
-    "group": "General",
+    "group": "Documentary;Relax",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -57102,7 +57201,7 @@
   },
   {
     "name": "Match! Planeta (576p)",
-    "url": "http://s1.merlive.am/matchplaneta/index.m3u8",
+    "url": "https://fs.uplink.kz/match_planeta/mono.m3u8?token=onlinetv",
     "logo": "https://i.imgur.com/vhyMb9D.png",
     "group": "Sports",
     "source": "collected",
@@ -59301,6 +59400,17 @@
     "source_priority": 2
   },
   {
+    "name": "Mirame TV (1080p)",
+    "url": "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=13696&live=1",
+    "logo": "https://i.imgur.com/LK4pLgT.png",
+    "group": "News",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Miras (406p) [Not 24/7]",
     "url": "https://alpha.tv.online.tm/hls/ch003.m3u8",
     "logo": "https://i.imgur.com/pWbJzr9.png",
@@ -61342,6 +61452,17 @@
     "group": "General",
     "source": "collected",
     "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "MTV Live (1080p)",
+    "url": "http://23.237.104.106:8080/USA_MTV_LIVE/index.m3u8",
+    "logo": "https://i.imgur.com/3UByLqb.png",
+    "group": "Music",
+    "source": "collected",
+    "region": "usa",
     "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
@@ -67486,7 +67607,7 @@
   },
   {
     "name": "NTV Law (576p)",
-    "url": "https://cdn.ntv.ru/th_pravo/playlist.m3u8",
+    "url": "http://s7.merlive.am/ntvpravo/index.m3u8",
     "logo": "https://i.imgur.com/3ChnWGg.png",
     "group": "Undefined",
     "source": "collected",
@@ -67496,19 +67617,8 @@
     "source_priority": 2
   },
   {
-    "name": "NTV Mir (576p)",
-    "url": "http://5.188.159.128:8070/ntvmir_TV/index.m3u8",
-    "logo": "https://i.imgur.com/pUcV46F.png",
-    "group": "Culture",
-    "source": "collected",
-    "region": "japan",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "NTV Series (576p)",
-    "url": "http://stream.mcquack.net/301/index.m3u8",
+    "url": "http://s7.merlive.am/NTVSerial/index.m3u8",
     "logo": "https://i.imgur.com/QdVa8tl.png",
     "group": "Series",
     "source": "collected",
@@ -68613,6 +68723,17 @@
     "group": "Sports",
     "source": "collected",
     "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Om Shanti",
+    "url": "https://webcastcdnbkwsu.b-cdn.net/live/godlywood_1/index.m3u8",
+    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Om_Shanti.png",
+    "group": "Religious",
+    "source": "collected",
+    "region": "usa",
     "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
@@ -72469,7 +72590,7 @@
   },
   {
     "name": "Plus TLT (720p)",
-    "url": "http://15.204.246.24:8080/PlusTLTHD/index.m3u8",
+    "url": "http://190.181.61.93:8000/play/a007/index.m3u8",
     "logo": "",
     "group": "Undefined",
     "source": "collected",
@@ -76769,6 +76890,28 @@
     "source_priority": 2
   },
   {
+    "name": "Polsat Sport Premium 1",
+    "url": "http://46.149.222.219:18002/polsatsportpremium1",
+    "logo": "https://i.imgur.com/hy1SKE0.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Polsat Sport Premium 2",
+    "url": "http://46.149.222.219:18002/polsatsportpremium2",
+    "logo": "https://i.imgur.com/myyWeXY.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Polsat Viasat Explore",
     "url": "http://92.114.85.87:8014/play/a00g/index.m3u8",
     "logo": "https://i.imgur.com/gDlqO9h.png",
@@ -78137,6 +78280,17 @@
     "url": "https://streamer.zapitv.com/PTV-granada/index.m3u8",
     "logo": "https://i.imgur.com/eOcAakM.png",
     "group": "General",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "PTV Home",
+    "url": "http://103.86.132.58:9981/stream/service/2c87c87feb544ce8d317aa60f5cafa62",
+    "logo": "https://i.imgur.com/O1Bavlz.png",
+    "group": "Undefined",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -80641,6 +80795,17 @@
     "source_priority": 2
   },
   {
+    "name": "Real Life Network (1080p)",
+    "url": "https://300abc84139140e9b7942f8bfa6edc1a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1170-REALLIFENETWORK-FREECAST/mt/freecast/1170/hls/master/playlist.m3u8",
+    "logo": "https://i.imgur.com/spffjYg.png",
+    "group": "Religious",
+    "source": "collected",
+    "region": "usa",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Real Madrid TV English",
     "url": "http://88.212.15.50/live/real_madrid_tv/index.m3u8",
     "logo": "https://i.imgur.com/5pMo7dL.png",
@@ -81368,6 +81533,17 @@
     "source_priority": 2
   },
   {
+    "name": "Reelz (720p)",
+    "url": "https://a-cdn.klowdtv.com/live2/reelz_720p/playlist.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Reelz.svg/960px-Reelz.svg.png",
+    "group": "Documentary",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Reelz Famous & Infamous (1080p)",
     "url": "https://linear-190.frequency.stream/mt/vizio/190/hls/master/playlist.m3u8",
     "logo": "https://i.imgur.com/czrTtNK.png",
@@ -81671,6 +81847,17 @@
     "group": "News",
     "source": "collected",
     "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Republic Business (576p) [Geo-blocked]",
+    "url": "https://rbusiness.cdn.runn.tv/amg01218c8/hls.m3u8",
+    "logo": "https://yt3.googleusercontent.com/Q1oCTccWVtIPxZA79uKM6Qnm4h3s0Jo1Ipx2FHldTh-u1RNGIMfQD6_VIfM8BYcAvP2We6ydRVE=s900-c-k-c0x00ffffff-no-rj",
+    "group": "Business",
+    "source": "collected",
+    "region": "usa",
     "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
@@ -89816,17 +90003,6 @@
     "source_priority": 2
   },
   {
-    "name": "Sony Max HD (1080p)",
-    "url": "https://rangdhonulive.samiulislamabhi.workers.dev/sonyMAXhd/tracks-v1a1/mono.ts.m3u8",
-    "logo": "https://dtil.tmsimg.com/assets/s157590_ld_h15_aa.png?lock=720x540",
-    "group": "Movies",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "Sony Movies (Brazil) (720p)",
     "url": "http://45.177.114.115/SONY_MOVIES/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Sony_Movies_Logo.svg/500px-Sony_Movies_Logo.svg.png",
@@ -90520,7 +90696,18 @@
     "source_priority": 2
   },
   {
-    "name": "Spark TV (1080p)",
+    "name": "Spark TV (Uganda) (1080p)",
+    "url": "https://ams-2629.antmedia.cloud/LiveApp/streams/spark2026_adaptive.m3u8",
+    "logo": "https://i.imgur.com/c4pthr9.png",
+    "group": "Entertainment",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Spark TV (United Kingdom) (1080p)",
     "url": "https://candlelightmedia-sparklightlove-4-us.roku.wurl.tv/playlist.m3u8",
     "logo": "https://i.imgur.com/svc98Kg.png",
     "group": "Undefined",
@@ -91192,7 +91379,7 @@
   },
   {
     "name": "Star Cinema (576p)",
-    "url": "http://s1.merlive.am/starsinema/index.m3u8",
+    "url": "http://s7.merlive.am/starsinema/index.m3u8",
     "logo": "https://i.imgur.com/5sis895.png",
     "group": "Movies",
     "source": "collected",
@@ -95041,17 +95228,6 @@
     "source_priority": 2
   },
   {
-    "name": "Tele Fe Bolivia (720p)",
-    "url": "https://59d39900ebfb8.streamlock.net/telefehd/telefehd/playlist.m3u8",
-    "logo": "",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "Tele Haiti (1088p) [Not 24/7]",
     "url": "http://66.175.238.147:1935/live/myStream/playlist.m3u8",
     "logo": "https://i.imgur.com/Hso9j58.png",
@@ -95438,7 +95614,7 @@
   },
   {
     "name": "Telecafe (Russia) (1080p)",
-    "url": "http://s1.merlive.am/telekafe/index.m3u8",
+    "url": "https://stream8.cinerama.uz/1035/tracks-v1a1/mono.m3u8",
     "logo": "https://i.imgur.com/1H3h1HL.png",
     "group": "Cooking",
     "source": "collected",
@@ -96416,6 +96592,17 @@
     "source_priority": 2
   },
   {
+    "name": "Teleonuba (1080p)",
+    "url": "https://5f71743aa95e4.streamlock.net:1936/Teleonuba/endirecto/playlist.m3u8",
+    "logo": "https://i.imgur.com/cHMfmO7.png",
+    "group": "Undefined",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Telepace 1 (1080p)",
     "url": "https://jk3lz2bwlw79-hls-live.mariatvcdn.it/teleradiopace1/efcc8fc46cab26315ce3f5845d76008f.sdp/playlist.m3u8",
     "logo": "https://i.imgur.com/TpdsPWG.png",
@@ -97351,6 +97538,17 @@
     "source_priority": 2
   },
   {
+    "name": "Tenerife Plus TV",
+    "url": "https://k20.usastreams.com:8081/tenerifeplus/index.m3u8",
+    "logo": "https://www.tenerifeplus.tv/assets/logo/tfplus.svg",
+    "group": "General",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Tennis Channel 2 (1080p)",
     "url": "https://mumbai-edge.smartplaytv.in/Tennis2/index.m3u8",
     "logo": "https://image-resizer-cloud-cdn.api.cms.amdvids.com/image/7382296F-97F6-4450-B77B-8FE331FC04F6/3-1x1.png",
@@ -97407,7 +97605,7 @@
   },
   {
     "name": "TERRA (1080p)",
-    "url": "http://s1.merlive.am/TerraHD/index.m3u8",
+    "url": "http://s7.merlive.am/TerraHD/index.m3u8",
     "logo": "https://i.imgur.com/ZxUjCpF.png",
     "group": "Documentary",
     "source": "collected",
@@ -97859,7 +98057,7 @@
   {
     "name": "The Bob Ross Channel (1080p)",
     "url": "https://wurlcineverse.global.transmit.live/hls/678863ef58870f59fceabf94/v1/cinedigm_entertainment_corp_thebobrosschannel_1/vizio_us/latest/main/hls/playlist.m3u8",
-    "logo": "https://i.imgur.com/gFHKCbZ.png",
+    "logo": "",
     "group": "Series",
     "source": "collected",
     "region": "other",
@@ -99782,28 +99980,6 @@
     "source_priority": 2
   },
   {
-    "name": "TNT Novelas Colombia (1080p)",
-    "url": "http://190.61.47.54:8000/play/a02f/index.m3u8",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/TNT_Novelas_2025.svg/1920px-TNT_Novelas_2025.svg.png",
-    "group": "Series",
-    "source": "collected",
-    "region": "usa",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "TNT Novelas ColombiaHD (1080p)",
-    "url": "http://181.78.79.131:8000/play/a0na",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/TNT_Novelas_2025.svg/1920px-TNT_Novelas_2025.svg.png",
-    "group": "Series",
-    "source": "collected",
-    "region": "usa",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "TNT Series Latin America (1080p)",
     "url": "http://168.196.127.137:6001/play/a095/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/TNT_Series_2025.svg/1920px-TNT_Series_2025.svg.png",
@@ -100178,30 +100354,8 @@
     "source_priority": 2
   },
   {
-    "name": "Tooncast Argentina (720p)",
-    "url": "http://45.134.141.161:2200/ARG/Tooncast/index.m3u8",
-    "logo": "https://i.imgur.com/3yXRbQy.png",
-    "group": "Animation;Kids",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "Tooncast Brazil (720p)",
     "url": "http://170.83.16.50/TOONCAST/index.m3u8",
-    "logo": "https://i.imgur.com/3yXRbQy.png",
-    "group": "Animation;Kids",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Tooncast SouthAmerica (480p)",
-    "url": "http://190.61.42.218:9000/play/a06i/index.m3u8",
     "logo": "https://i.imgur.com/3yXRbQy.png",
     "group": "Animation;Kids",
     "source": "collected",
@@ -103019,9 +103173,9 @@
     "name": "TV CAJUI WEB (720p)",
     "url": "https://cdn.live.br1.jmvstream.com/webtv/tvcajui/playlist/playlist.m3u8",
     "logo": "https://github.com/user-attachments/assets/e7af691d-0d31-4576-a1eb-bcf85507c891",
-    "group": "Entertainment;General;Music;News;Religious",
+    "group": "General",
     "source": "collected",
-    "region": "usa",
+    "region": "other",
     "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
@@ -106855,8 +107009,8 @@
     "source_priority": 2
   },
   {
-    "name": "TVN (Poland) [Not 24/7]",
-    "url": "https://bingbang.kotmiuaczek.workers.dev/?id=3342",
+    "name": "TVN (Poland) (720p)",
+    "url": "http://91.226.96.110:5555/tvn/index.m3u8",
     "logo": "https://i.imgur.com/PeUsth6.png",
     "group": "Undefined",
     "source": "collected",
@@ -107053,6 +107207,17 @@
     "source_priority": 2
   },
   {
+    "name": "TVP2",
+    "url": "http://46.149.222.219:18002/tvp2hd",
+    "logo": "https://i.imgur.com/XxCc32B.png",
+    "group": "Undefined",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "TVP Culiacan (720p) [Not 24/7]",
     "url": "https://5ca3e84a76d30.streamlock.net/gpacifico1/smil:gpculiacan.smil/playlist.m3u8",
     "logo": "https://i.imgur.com/uX1S3kt.png",
@@ -107130,8 +107295,8 @@
     "source_priority": 2
   },
   {
-    "name": "TVP Sport (1080p) [Not 24/7]",
-    "url": "rtsp://213.189.46.75/wmt-14963-1.sdp",
+    "name": "TVP Sport (720p)",
+    "url": "http://91.226.96.110:5555/tvpsport/index.m3u8",
     "logo": "https://i.imgur.com/JUZDOCO.png",
     "group": "Sports",
     "source": "collected",
@@ -110309,6 +110474,17 @@
     "source_priority": 2
   },
   {
+    "name": "Venezolana de Television (480p)",
+    "url": "http://200.59.191.177:8000/play/a0l5/index.m3u8",
+    "logo": "https://i.imgur.com/FeRTDqz.png",
+    "group": "General",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Ventdelnord TV (404p)",
     "url": "http://ventdelnord.tv:8080/hls/directe.m3u8",
     "logo": "https://i.imgur.com/6sUkVOd.png",
@@ -113478,7 +113654,7 @@
   },
   {
     "name": "Win+ Futbol (1080p)",
-    "url": "http://181.78.12.119:16123/play/ch19/index.m3u8",
+    "url": "http://190.61.42.218:9000/play/a01s/index.m3u8",
     "logo": "https://i.imgur.com/0UN87vB.png",
     "group": "Sports",
     "source": "collected",
@@ -115623,7 +115799,7 @@
   },
   {
     "name": "Zhivaya priroda HD (1080p)",
-    "url": "http://s1.merlive.am/Jivaiapriroda/index.m3u8",
+    "url": "http://stream.mcquack.net/225/index.m3u8",
     "logo": "https://i.imgur.com/9lHQPdN.png",
     "group": "Undefined",
     "source": "collected",
