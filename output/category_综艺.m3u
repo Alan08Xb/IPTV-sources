@@ -1,14 +1,20 @@
 #EXTM3U
 #PLAYLIST:综艺频道
-# Generated: 2026-12-08 08:52:43
-# Channels: 5
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Entertainment_Tonight_2021.svg/960px-Entertainment_Tonight_2021.svg.png" group-title="Entertainment;News" tvg-speed="5167KB/s",Entertainment Tonight (1080p)
+# Generated: 2026-12-08 21:53:06
+# Channels: 8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Entertainment_Tonight_2021.svg/960px-Entertainment_Tonight_2021.svg.png" group-title="Entertainment;News" tvg-speed="7978KB/s",Entertainment Tonight (1080p)
 https://enterbcef94b.airspace-cdn.cbsivideo.com/master.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/XeWzy7e.png" group-title="Entertainment" tvg-speed="3029KB/s",CG Entertainment (720p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/XeWzy7e.png" group-title="Entertainment" tvg-speed="4444KB/s",CG Entertainment (720p)
 https://cgentertainment-cgtv-1-it.samsung.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/eajSRFo.png" group-title="Entertainment" tvg-speed="1459KB/s",Bol Entertainment HD (720p)
+#EXTINF:-1 tvg-logo="https://www.tvchinese.net/uploads/tv/hnyl.jpg" group-title="Entertainment" tvg-speed="3137KB/s",Hunan Entertainment Channel
+http://192.151.150.154/live/hnyl.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/c9q6oT0.png" group-title="Entertainment" tvg-speed="2524KB/s",MRTV Entertainment
+https://mrtvott.com/cache/MRTV-Ent-HD/master.m3u8
+#EXTINF:-1 tvg-logo="https://dtil.tmsimg.com/assets/s159096_ld_h15_aa.png?lock=720x540" group-title="Entertainment" tvg-speed="2194KB/s",Sony Entertainment Television HD (1080p)
+http://38.96.178.205/SONYHD/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/eajSRFo.png" group-title="Entertainment" tvg-speed="1998KB/s",Bol Entertainment HD (720p)
 https://vodzong.mjunoon.tv:8087/streamtest/Channel5-159-4/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/232ndRK.png" group-title="Music" tvg-speed="987KB/s",Afrobeat TV Entertainment (1080p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/03bcq49.png" group-title="Entertainment" tvg-speed="777KB/s",World Entertainment TV 42
+http://3bb.engatetv.com:25461/hstn/line/147
+#EXTINF:-1 tvg-logo="https://i.imgur.com/232ndRK.png" group-title="Music" tvg-speed="330KB/s",Afrobeat TV Entertainment (1080p)
 https://stream.ecable.tv/afrobeats/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/fb/Get_TV_2023.png" group-title="Entertainment" tvg-speed="494KB/s",Great Entertainment Television (720p)
-https://a-cdn.klowdtv.com/live2/greattv_720p/playlist.m3u8
