@@ -3481,17 +3481,6 @@
     "source_priority": 2
   },
   {
-    "name": "13E (720p)",
-    "url": "https://origin.dpsgo.com/ssai/event/BBp0VeP6QtOOlH8nu3bWTg/master.m3u8",
-    "logo": "https://i.imgur.com/utI1tJV.png",
-    "group": "Entertainment",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "13eme Rue (1080p)",
     "url": "http://92.5.166.217:3000/direct/1295685361",
     "logo": "https://i.imgur.com/k0DCMTL.png",
@@ -3532,17 +3521,6 @@
     "source": "collected",
     "region": "other",
     "category": "少儿",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "13P (720p)",
-    "url": "https://origin.dpsgo.com/ssai/event/p4mmBxEzSmKAxY1GusOHrw/master.m3u8",
-    "logo": "https://i.imgur.com/R6D228s.png",
-    "group": "Lifestyle",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
   },
@@ -3635,8 +3613,8 @@
     "source_priority": 2
   },
   {
-    "name": "20 [Geo-blocked]",
-    "url": "https://live3-mediaset-it.akamaized.net/Content/hls_h0_clr_vos/live/channel(lb)/index.m3u8",
+    "name": "20 (1080p) [Geo-blocked]",
+    "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-lb/lb-clr.isml/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20_Mediaset_2018.svg/960px-20_Mediaset_2018.svg.png",
     "group": "Entertainment",
     "source": "collected",
@@ -6253,17 +6231,6 @@
     "source_priority": 2
   },
   {
-    "name": "ADO TV (720p)",
-    "url": "https://strhls.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8",
-    "logo": "https://i.imgur.com/pxFamLr.png",
-    "group": "Kids;Sports",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "Adoram TV (720p) [Not 24/7]",
     "url": "https://183.giatvcdn.com/giatv/giatv-adoram/adoram/playlist.m3u8",
     "logo": "https://i.imgur.com/uU01KHz.png",
@@ -7111,17 +7078,6 @@
     "source_priority": 2
   },
   {
-    "name": "AION TV (1080p) [Not 24/7]",
-    "url": "https://edge.essastream.com/aiontelevision/playlist.m3u8",
-    "logo": "https://i.imgur.com/DBvm7YS.png",
-    "group": "General",
-    "source": "collected",
-    "region": "usa",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "Air Connect TV (576p)",
     "url": "https://tv.airconnectradio.com/live.m3u8",
     "logo": "https://airconnectradio.com/img/ac-grand-rouge.png",
@@ -7727,6 +7683,17 @@
     "source_priority": 2
   },
   {
+    "name": "Al Qahera News (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/eg/xx/alqahera_news/index.m3u8",
+    "logo": "https://i.imgur.com/37t7yfO.png",
+    "group": "News",
+    "source": "collected",
+    "region": "other",
+    "category": "新闻",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Al Qamar TV (1080p)",
     "url": "https://streamer3.premio.link/alqamar/playlist.m3u8",
     "logo": "https://i.imgur.com/zkBT0C8.png",
@@ -7775,6 +7742,17 @@
     "url": "https://alrayyancdn.vidgyor.com/pub-noalrayy3pwz0l/liveabr/playlist_dvr.m3u8",
     "logo": "https://i.imgur.com/Ts3RjTV.png",
     "group": "General",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Al Safwa (540p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/ae/osn/safwah/index.m3u8",
+    "logo": "https://i.imgur.com/bMk4O5E.png",
+    "group": "Culture;News",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -7931,6 +7909,17 @@
     "group": "Religious",
     "source": "collected",
     "region": "usa",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Al-Bawadi TV (720p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/kw/xx/albawadi/index.m3u8",
+    "logo": "https://i.imgur.com/i3FRml2.png",
+    "group": "General",
+    "source": "collected",
+    "region": "other",
     "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
@@ -8629,6 +8618,17 @@
     "source_priority": 2
   },
   {
+    "name": "Alkass SHOOF 3 (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/qa/alkass/alkass_shoof_3/index.m3u8",
+    "logo": "https://shoof.alkass.net/assets/images/shoof3.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Alkass SHOOF (1080p)",
     "url": "http://edge01.cdn.omxx.net/live/ar/qa/alkass/alkass_shoof_1/index.m3u8",
     "logo": "https://shoof.alkass.net/assets/images/shoof.png",
@@ -8904,6 +8904,17 @@
     "source_priority": 2
   },
   {
+    "name": "Alrai TV (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/kw/xx/alrai/index.m3u8",
+    "logo": "https://i.imgur.com/ZohZFuq.png",
+    "group": "Entertainment",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Alright! TV (1080p)",
     "url": "https://d3c7vdfq3tyeyw.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/rusk_media/v1/channel/ruskmedia/germane.m3u8",
     "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/alrght.png",
@@ -8930,6 +8941,17 @@
     "url": "https://vipottbpkstream.vip.hr/Content/onevip-hls/Live/Channel(Alsat_M)/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Logo_of_Alsat_TV_%282020-%29.svg/960px-Logo_of_Alsat_TV_%282020-%29.svg.png",
     "group": "General",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Alshahed TV (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/kw/xx/alshahed/index.m3u8",
+    "logo": "https://i.imgur.com/aiK384O.png",
+    "group": "Undefined",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -9020,17 +9042,6 @@
     "group": "Culture;Documentary;Entertainment;General;Movies;Music",
     "source": "collected",
     "region": "usa",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Althania (1080p)",
-    "url": "https://live.kwikmotion.com/syriatv02live/syriatv02.smil/playlist.m3u8",
-    "logo": "https://www.althania.tv/themes/custom/althania/assets/images/stv-logo.svg",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
     "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
@@ -10356,8 +10367,8 @@
     "source_priority": 2
   },
   {
-    "name": "Antena 7 (480p)",
-    "url": "https://alba-do-antena7-antena7.stream.mediatiquestream.com/index.m3u8",
+    "name": "Antena 7 (576p)",
+    "url": "https://d1jagpxpm5efql.cloudfront.net/1_3/index.m3u8",
     "logo": "https://i.imgur.com/zKWFgeQ.png",
     "group": "General",
     "source": "collected",
@@ -10367,8 +10378,8 @@
     "source_priority": 2
   },
   {
-    "name": "Antena 7 HD (1080p) [Not 24/7]",
-    "url": "https://hls.tvabierta.net/hls/007.m3u8",
+    "name": "Antena 7 HD (1080p)",
+    "url": "https://ddycmnicl95kp.cloudfront.net/live/1odfmwd056bc/master.m3u8",
     "logo": "https://i.imgur.com/zKWFgeQ.png",
     "group": "General",
     "source": "collected",
@@ -10378,8 +10389,8 @@
     "source_priority": 2
   },
   {
-    "name": "Antena 21 (480p)",
-    "url": "https://alba-do-antena7-c21.stream.mediatiquestream.com/index.m3u8",
+    "name": "Antena 21 (720p)",
+    "url": "https://cdn4.wind.do/streams/antena21/antena21_master.m3u8",
     "logo": "https://i.imgur.com/QE0XWLh.png",
     "group": "Entertainment",
     "source": "collected",
@@ -10389,8 +10400,8 @@
     "source_priority": 2
   },
   {
-    "name": "Antena 21 HD (720p) [Not 24/7]",
-    "url": "https://hls.tvabierta.net/hls/021.m3u8",
+    "name": "Antena 21 HD (1080p)",
+    "url": "https://ddycmnicl95kp.cloudfront.net/live/g0j7tkd8z6ih/master.m3u8",
     "logo": "https://i.imgur.com/QE0XWLh.png",
     "group": "Entertainment",
     "source": "collected",
@@ -11731,6 +11742,17 @@
     "source_priority": 2
   },
   {
+    "name": "Arutz HaTeva",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/teva_channel/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/teva1_729511e58c.webp",
+    "group": "Undefined",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Arutz HaYeladim (720p)",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/kids_channel/live.livx/playlist.m3u8",
     "logo": "https://i.imgur.com/n1KusFW.png",
@@ -12384,6 +12406,17 @@
     "url": "https://ncdn.telewebion.ir/atrak/live/playlist.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/fa/thumb/2/28/Bojnourd_ATRAK_TV.svg/960px-Bojnourd_ATRAK_TV.svg.png",
     "group": "General",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Atrescine (1080i)",
+    "url": "http://138.59.177.78:9999/play/a0fv/index.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Atrescine_logo.svg/960px-Atrescine_logo.svg.png",
+    "group": "Movies",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -13975,17 +14008,6 @@
     "source_priority": 2
   },
   {
-    "name": "Bani Vision (720p) [Not 24/7]",
-    "url": "https://videostream.shockmedia.com.ar/hls/banivision/banivision.m3u8",
-    "logo": "https://www.banivision.com/wp-content/uploads/2023/04/Bani-Vision-Favicon.png",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "Banjar TV (720p) [Not 24/7]",
     "url": "https://banjartv.siar.us/banjartv/live/playlist.m3u8",
     "logo": "https://i.imgur.com/TA76a10.png",
@@ -15306,6 +15328,17 @@
     "source_priority": 2
   },
   {
+    "name": "beIN 4K (2160p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_4k_hdr/index.m3u8",
+    "logo": "https://i.imgur.com/TTxh9tZ.png",
+    "group": "General",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "beIN Drama 1 (720p)",
     "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_drama_hd/index.m3u8",
     "logo": "https://i.imgur.com/d6AGFro.png",
@@ -15416,6 +15449,17 @@
     "source_priority": 2
   },
   {
+    "name": "beIN Sports 1 Turk (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8",
+    "logo": "https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "beIN Sports 2 (720p)",
     "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/index.m3u8",
     "logo": "https://i.imgur.com/vUJZSvs.png",
@@ -15438,9 +15482,31 @@
     "source_priority": 2
   },
   {
+    "name": "beIN Sports 2 Turk (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_2/index.m3u8",
+    "logo": "https://static.wikia.nocookie.net/logopedia/images/4/40/BeinSports2.svg/revision/latest?cb=20230910185720",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "beIN Sports 3 (720p)",
     "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_fhd/index.m3u8",
     "logo": "https://i.imgur.com/UYSMao3.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "beIN Sports 3 Turk (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_3/index.m3u8",
+    "logo": "https://static.wikia.nocookie.net/logopedia/images/5/53/BeIN_Sports_3_2017_Rectangle.png/revision/latest/scale-to-width-down/1000?cb=20251213114000",
     "group": "Sports",
     "source": "collected",
     "region": "other",
@@ -15573,6 +15639,83 @@
     "name": "beIN Sports Xtra 2 (1080p)",
     "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_2_hd/index.m3u8",
     "logo": "https://i.imgur.com/08Y2CW1.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "beIN Sports Xtra 3 (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_3_hd/index.m3u8",
+    "logo": "https://beinsportsksa.net/wp-content/themes/bein/assets/images/channels/logos-_beINSPORTSXTRA3.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "beIN Sports Xtra 4 (720p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_4_hd/index.m3u8",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRclZPKBJ19uLwHVtsdzc0a_SMaxHne7MiyG8KRmB-FlkPwiEMF6YXpp5pG&s=10",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "beIN Sports Xtra 5 (720p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_5_hd/index.m3u8",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSkp6IxRtgjtowTSi2Kc4dwr7IQTWeksc74Dhwczn7xmHUdLtK78r_lVA&s=10",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "beIN Sports Xtra 6 (720p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_6_hd/index.m3u8",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTgsn6DAZ83OYm60D1GTM45z_7Gwg3Mj7hz-SXQ7kCF2bZOx2ZrOo4LnE&s=10",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "beIN Sports Xtra 7 (720p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_7_hd/index.m3u8",
+    "logo": "https://beinsportsksa.net/wp-content/themes/bein/assets/images/channels/beIN_SPORTS_XTRA_07_bein.com_.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "beIN Sports Xtra 8 (720p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_8_hd/index.m3u8",
+    "logo": "https://beinsportsksa.net/wp-content/themes/bein/assets/images/channels/beIN_SPORTS_XTRA_08_Bein.com_.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "beIN Sports Xtra 9 (720p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_9_hd/index.m3u8",
+    "logo": "https://beinsportsksa.net/wp-content/themes/bein/assets/images/channels/beIN_SPORTS_XTRA_Digital_09_Bein.com_.png",
     "group": "Sports",
     "source": "collected",
     "region": "other",
@@ -15857,7 +16000,7 @@
   },
   {
     "name": "Benin TV Junior (720p)",
-    "url": "https://srtblive.streamakaci.tv/ortb/ortb2-multi/playlist_dvr.m3u8",
+    "url": "https://strhls.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8",
     "logo": "https://i.imgur.com/bWxjtuJ.png",
     "group": "Kids",
     "source": "collected",
@@ -16192,6 +16335,17 @@
     "group": "Religious",
     "source": "collected",
     "region": "usa",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Betis TV (1080p)",
+    "url": "https://betistv-live.flumotion.com/amIKPhPFcG88HBZ85cpsVg/1797551083/betistv/live_all/playlist.m3u8",
+    "logo": "https://i.imgur.com/OI7kQzs.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "other",
     "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
@@ -18156,7 +18310,7 @@
   },
   {
     "name": "BritBox Mysteries (1080p)",
-    "url": "https://aegis-cloudfront-1.tubi.video/c95700f8-e51c-4a36-ad46-56f70fc9f1d9/playlist.m3u8",
+    "url": "https://linear-796.frequency.stream/mt/vizio/796/hls/master/playlist.m3u8",
     "logo": "https://i.imgur.com/PJdzoLN.png",
     "group": "Documentary",
     "source": "collected",
@@ -18265,8 +18419,8 @@
     "source_priority": 2
   },
   {
-    "name": "BRTV Kaku Childrens Channel",
-    "url": "http://223.111.191.105/downflv.brtvcloud.com/kkkkasd/winfr.m3u8",
+    "name": "BRTV Kaku Childrens Channel (1080p)",
+    "url": "http://221.120.140.115:8000/play/a01f",
     "logo": "https://i.imgur.com/t8X4wPZ.png",
     "group": "Kids",
     "source": "collected",
@@ -20146,6 +20300,17 @@
     "source_priority": 2
   },
   {
+    "name": "Canal 9 Congreso de la Republica (576i)",
+    "url": "http://200.115.96.61:9090/play/a0l2/index.m3u8",
+    "logo": "https://i.imgur.com/gvS8mNy.png",
+    "group": "Legislative",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Canal 9 Cosespu",
     "url": "https://video2.lhdserver.es/canal9cosespu/live.m3u8",
     "logo": "https://i.imgur.com/w5e1d8k.png",
@@ -20612,17 +20777,6 @@
     "url": "https://ares.disfrutaenlared.com:1936/activatv/activatv/playlist.m3u8",
     "logo": "https://i.imgur.com/w8CB2On.jpeg",
     "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Canal 17 RTVD (1080p)",
-    "url": "https://cdn.protvradiostream.com/rtvd17/ngrp:rtvd17_all/playlist.m3u8",
-    "logo": "https://i.ibb.co/2YvKhjW4/Quisqueya-17-AZUL.png",
-    "group": "Culture",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -23182,6 +23336,28 @@
     "source_priority": 2
   },
   {
+    "name": "CBC (Egypt) (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/eg/cbc/cbc/index.m3u8",
+    "logo": "https://i.imgur.com/8apNaLP.png",
+    "group": "General",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "CBC Drama (720p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/eg/cbc/cbc_drama/index.m3u8",
+    "logo": "https://i.imgur.com/I8YdakH.png",
+    "group": "Series",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "CBC News Network (1080p)",
     "url": "https://aka-live1050.delivery.roku.com/0c24a9ef-e9c3-485c-bf68-3f1ae5ef3e85/t2-origin/out/v1/live.m3u8",
     "logo": "https://i.imgur.com/SjTdhvJ.png",
@@ -23189,6 +23365,17 @@
     "source": "collected",
     "region": "other",
     "category": "新闻",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "CBC Sofra (720p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/eg/cbc/cbc_sofra/index.m3u8",
+    "logo": "https://i.imgur.com/YAdk2WR.png",
+    "group": "Lifestyle",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
   },
@@ -24464,8 +24651,8 @@
     "source_priority": 2
   },
   {
-    "name": "CDN Deportes (720p) [Not 24/7]",
-    "url": "https://hls.tvabierta.net/hls/036.m3u8",
+    "name": "CDN Deportes (720p)",
+    "url": "https://canalesdominicanos.live/s.php?c=036&f=stream.m3u8",
     "logo": "https://i.imgur.com/yU5LqTL.png",
     "group": "Sports",
     "source": "collected",
@@ -25795,8 +25982,8 @@
     "source_priority": 2
   },
   {
-    "name": "Chinola TV (480p)",
-    "url": "https://tv.wracanal10.com:3300/live/chinolatvlive.m3u8",
+    "name": "Chinola TV (1080p) [Not 24/7]",
+    "url": "https://streamtv.wnetwork.app/chinolatv.m3u8",
     "logo": "https://i.imgur.com/ybud4dI.png",
     "group": "Kids",
     "source": "collected",
@@ -27423,17 +27610,6 @@
     "source_priority": 2
   },
   {
-    "name": "Claro Vision TV (720p)",
-    "url": "https://streamunoapp.com:3057/live/clarovisiontvlive.m3u8",
-    "logo": "https://i.imgur.com/MpTgJMJ.png",
-    "group": "Entertainment",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "Class CNBC (1080p)",
     "url": "https://www.dailymotion.com/cdn/live/video/x91c8ww.m3u8?sec=D9OwEfHs-e7O6pQ-qlnROg",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Class_CNBC_2026.svg/960px-Class_CNBC_2026.svg.png",
@@ -28336,8 +28512,8 @@
     "source_priority": 2
   },
   {
-    "name": "Cold Case Files (1080p)",
-    "url": "https://aegis-cloudfront-1.tubi.video/1e764712-0649-4946-bd7e-f1bbba3be6fa/playlist.m3u8",
+    "name": "Cold Case Files (1080p) [Geo-blocked]",
+    "url": "https://pb-ab2qxzv3xf291.akamaized.net/Cold_Case_Files.m3u8",
     "logo": "https://i.imgur.com/mowSfj6.png",
     "group": "Series",
     "source": "collected",
@@ -29211,17 +29387,6 @@
     "group": "Religious",
     "source": "collected",
     "region": "usa",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Coral 39 (1080p) [Not 24/7]",
-    "url": "https://hls.tvabierta.net/hls/039.m3u8",
-    "logo": "https://i.imgur.com/k6cv9A9.png",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
     "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
@@ -31603,17 +31768,6 @@
     "source_priority": 2
   },
   {
-    "name": "Del Pueblo TV [Not 24/7]",
-    "url": "https://vdopanel.jlahozconsulting.com:3869/hybrid/play.m3u8",
-    "logo": "https://imgur.com/Pw7ZUT1.jpg",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "Delfi TV (1080p)",
     "url": "https://s1.dcdn.lt/live/televizija/playlist.m3u8",
     "logo": "https://i.imgur.com/IFoHP5M.png",
@@ -32648,6 +32802,17 @@
     "source_priority": 2
   },
   {
+    "name": "Discovery Family Middle East (720p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/ae/osn/osn_discovery_family/index.m3u8",
+    "logo": "https://static.wikia.nocookie.net/logopedia/images/4/43/Discovery_Family_%E2%80%93_2024_alternate.svg/revision/latest?cb=20241004210057",
+    "group": "Entertainment",
+    "source": "collected",
+    "region": "other",
+    "category": "纪录片",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Discovery Home & Health Latin America (1080p)",
     "url": "https://cdnbarinas.tvzamora.com/homehealth/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Discovery_H%26H_Logo_2022.webp/960px-Discovery_H%26H_Logo_2022.webp.png",
@@ -32935,7 +33100,7 @@
   },
   {
     "name": "Disney Channel Latin America (1080p)",
-    "url": "http://15.204.246.24:8080/DisneyHD/index.m3u8",
+    "url": "http://45.171.108.253:8888/DISNEY_CHANNEL/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/f/ff/2024_Disney_Channel_text_logo.svg",
     "group": "Animation;Kids",
     "source": "collected",
@@ -32979,7 +33144,7 @@
   },
   {
     "name": "Disney Channel Latin America Panregional HD (1080p)",
-    "url": "http://45.134.141.161:2200/ARG/Disney_Channel/index.m3u8",
+    "url": "http://138.59.227.20:8000/play/a06w/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/f/ff/2024_Disney_Channel_text_logo.svg",
     "group": "Animation;Kids",
     "source": "collected",
@@ -33693,8 +33858,8 @@
     "source_priority": 2
   },
   {
-    "name": "Dog the Bounty Hunter (1080p)",
-    "url": "https://aegis-cloudfront-1.tubi.video/ff0ad399-75ed-42ba-8c60-75bb6cb8c929/playlist.m3u8",
+    "name": "Dog the Bounty Hunter (720p)",
+    "url": "https://jmp2.uk/plu-6540fee72cf13100085d5a18.m3u8",
     "logo": "https://i.imgur.com/lMICupK.png",
     "group": "Series",
     "source": "collected",
@@ -34958,8 +35123,8 @@
     "source_priority": 2
   },
   {
-    "name": "Ebony TV by Lionsgate (1080p)",
-    "url": "https://aegis-cloudfront-1.tubi.video/a0ad4b53-ab3a-48dd-be12-bc7f533c372c/playlist.m3u8",
+    "name": "Ebony TV by Lionsgate (1080p) [Geo-blocked]",
+    "url": "https://pb-6csswagmy4nat.akamaized.net/Ebony_TV_by_Lionsgate.m3u8",
     "logo": "https://provider-static.plex.tv/epg/cms/production/234d5377-ab07-41bf-acd6-34c17c1c051a/EbonyTV_Plex_Logo_Light_1500x1000.png",
     "group": "Movies;Series",
     "source": "collected",
@@ -35200,8 +35365,8 @@
     "source_priority": 2
   },
   {
-    "name": "Ecos Canal 57 (1080p) [Not 24/7]",
-    "url": "https://2-fss-2.streamhoster.com/pl_138/206532-6829872-1/playlist.m3u8",
+    "name": "Ecos Canal 57 (1080p)",
+    "url": "https://live.obitv.com.do/canal57.m3u8",
     "logo": "https://imgur.com/ccFwraQ.png",
     "group": "General",
     "source": "collected",
@@ -36861,6 +37026,17 @@
     "source_priority": 2
   },
   {
+    "name": "ESPN 6 Latin America (1080p)",
+    "url": "http://38.250.174.39:8199/play/a01a/index.m3u8",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/ESPN_6_logo.svg/960px-ESPN_6_logo.svg.png",
+    "group": "Sports",
+    "source": "collected",
+    "region": "usa",
+    "category": "体育",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "ESPN 7 Latin America (1080p)",
     "url": "https://barinaslive1.boldmss.com/ESPN_7/ESPN_7.isml/ESPN_7.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/ESPN_7_logo.svg/960px-ESPN_7_logo.svg.png",
@@ -38441,6 +38617,28 @@
     "source": "collected",
     "region": "other",
     "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Extra Live (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/eg/xx/extra_live/index.m3u8",
+    "logo": "https://i.imgur.com/Cv2O0Cj.png",
+    "group": "News",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "Extra News (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/eg/xx/extra_news/index.m3u8",
+    "logo": "https://i.imgur.com/9HREF7o.png",
+    "group": "News",
+    "source": "collected",
+    "region": "other",
+    "category": "新闻",
     "source_name": "iptv-org-main",
     "source_priority": 2
   },
@@ -40216,6 +40414,17 @@
     "source_priority": 2
   },
   {
+    "name": "Food Network Latin America Brazil (720p)",
+    "url": "https://cdn-6.nxplay.com.br/FOOD_NETWORK/index.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Food_Network_New_Logo.png/960px-Food_Network_New_Logo.png",
+    "group": "Cooking",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Foody (1080p)",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/foody/live.livx/playlist.m3u8",
     "logo": "https://images.open-epg.com/18748363.png",
@@ -41173,9 +41382,119 @@
     "source_priority": 2
   },
   {
+    "name": "FreeTV Comedy 2",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/comedy_2_channel/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/freetvcomedy_6415d26723.webp",
+    "group": "Entertainment",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Comedy",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/imagin_comedy/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/comedy_13a7ab94fb.webp",
+    "group": "Entertainment",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Doco",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/imagin_doco/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/doco_921225597b.webp",
+    "group": "Undefined",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Drama",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/imagin_drama/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/drama_dd8e1de178.webp",
+    "group": "Undefined",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Food",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/imagin_cooking/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/food_ce2f05de9f.webp",
+    "group": "Undefined",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Lifestyle",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/imagin_lifestyle/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/lifestyle_139fcc1577.webp",
+    "group": "Lifestyle",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "FreeTV Movies 10 Stars",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_10/live.livx/playlist.m3u8",
     "logo": "https://antifriz.tv/storage/images/channel_logos/eea82b9c9355872e3b5d457aee38184c.png",
+    "group": "Movies",
+    "source": "collected",
+    "region": "other",
+    "category": "影视",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Movies Action",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_action/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/movies_action_a5e6590270.webp",
+    "group": "Movies",
+    "source": "collected",
+    "region": "other",
+    "category": "影视",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Movies Comedy",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_comedy/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/movies_comedy_08ad949d19.webp",
+    "group": "Movies",
+    "source": "collected",
+    "region": "other",
+    "category": "影视",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Movies Drama",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_drama/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/movies_drama_a61206165b.webp",
+    "group": "Movies",
+    "source": "collected",
+    "region": "other",
+    "category": "影视",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Movies Family",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_family/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/movies_family_dba8c5d33e.png",
     "group": "Movies",
     "source": "collected",
     "region": "other",
@@ -41191,6 +41510,72 @@
     "source": "collected",
     "region": "other",
     "category": "影视",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Movies Horror",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_horror/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/movies_horror_c9da326579.webp",
+    "group": "Movies",
+    "source": "collected",
+    "region": "other",
+    "category": "影视",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Movies Israeli",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_israeli_movies/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/movies_israeli_cba89b2f95.webp",
+    "group": "Movies",
+    "source": "collected",
+    "region": "other",
+    "category": "影视",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Movies Romantic",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_romance/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/movie_romance_ad8b023d3f.webp",
+    "group": "Movies",
+    "source": "collected",
+    "region": "other",
+    "category": "影视",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Movies Thriller",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_movies_thriller/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/tvthriller_679621a6ed.png",
+    "group": "Movies",
+    "source": "collected",
+    "region": "other",
+    "category": "影视",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Music",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/music_channel/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/freetvmusic_b9f76bbef8.webp",
+    "group": "Undefined",
+    "source": "collected",
+    "region": "other",
+    "category": "音乐",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "FreeTV Series Global",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/free_global/live.livx/playlist.m3u8",
+    "logo": "https://cms.freetv.tv/uploads/series_global_0b4913dd85.webp",
+    "group": "Series",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
   },
@@ -41505,7 +41890,7 @@
   {
     "name": "FunBox (1080p)",
     "url": "http://186.148.196.100:8000/play/a00d",
-    "logo": "https://i.imgur.com/9MXM6jD.png",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfA8c7azvObSS8VcFnd-xuHh3mcXezXPqgz5R0BFtxuZhYQ8Kovg5DMsY&s=10",
     "group": "Kids",
     "source": "collected",
     "region": "other",
@@ -44839,7 +45224,7 @@
     "name": "HBO+ (720p)",
     "url": "https://streaming.sattvgo.com.br/HBO_PLUS/playlist.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Logohboplus2019.svg/960px-Logohboplus2019.svg.png",
-    "group": "Undefined",
+    "group": "Movies",
     "source": "collected",
     "region": "usa",
     "category": "影视",
@@ -45376,7 +45761,7 @@
   },
   {
     "name": "Hilando Fino TV (1080p)",
-    "url": "https://hilandofinotv.essastream.com:3606/live/canalhilandofinotvlive.m3u8",
+    "url": "https://stream1.28tv.online/HilandoFinoTvcanal77/index.m3u8",
     "logo": "https://i.imgur.com/E7ta6g8.png",
     "group": "General",
     "source": "collected",
@@ -47179,8 +47564,8 @@
     "source_priority": 2
   },
   {
-    "name": "Hya TV (1080p)",
-    "url": "https://freem3u.xyz/api/live/play.m3u8?vid=187",
+    "name": "Hya TV (576p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/eg/xx/hya/index.m3u8",
     "logo": "https://i.imgur.com/XjBIi0e.png",
     "group": "Entertainment",
     "source": "collected",
@@ -48788,7 +49173,7 @@
     "name": "ION Mystery (1080p)",
     "url": "https://bdd9b4ef.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fSU9OTXlzdGVyeV9ITFM/playlist.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/ION_Mystery_logo.svg/960px-ION_Mystery_logo.svg.png",
-    "group": "Undefined",
+    "group": "Entertainment",
     "source": "collected",
     "region": "usa",
     "category": "综合",
@@ -49005,8 +49390,8 @@
     "source_priority": 2
   },
   {
-    "name": "IRIB 2 (1080p)",
-    "url": "https://ncdn.telewebion.ir/tv2/live/playlist.m3u8",
+    "name": "IRIB 2 (1082p)",
+    "url": "http://edge01.cdn.omxx.net/live/ir/ir/unit/irib_2/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/IRIB_TV2_logo.svg/960px-IRIB_TV2_logo.svg.png",
     "group": "General",
     "source": "collected",
@@ -49017,7 +49402,7 @@
   },
   {
     "name": "IRIB 3 (1082p)",
-    "url": "https://ncdn.telewebion.ir/tv3/live/playlist.m3u8",
+    "url": "http://edge01.cdn.omxx.net/live/ir/ir/unit/irib_3/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/IRIB_TV3_LOGO.svg/960px-IRIB_TV3_LOGO.svg.png",
     "group": "Sports",
     "source": "collected",
@@ -49028,7 +49413,7 @@
   },
   {
     "name": "IRIB 4 (576p)",
-    "url": "https://ncdn.telewebion.ir/tv4/live/playlist.m3u8",
+    "url": "http://edge01.cdn.omxx.net/live/ir/ir/unit/irib_4/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/IRIB_TV4_logo.svg/960px-IRIB_TV4_logo.svg.png",
     "group": "Culture",
     "source": "collected",
@@ -54131,17 +54516,6 @@
     "source_priority": 2
   },
   {
-    "name": "La Caleta TV (720p) [Not 24/7]",
-    "url": "https://edge.essastream.com/lacaletatv/playlist.m3u8",
-    "logo": "https://i.imgur.com/EfMtOja.png",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "La Chilena TV",
     "url": "https://vdochile.com:3134/stream/play.m3u8",
     "logo": "https://i.imgur.com/GHJkxaB.png",
@@ -54329,8 +54703,8 @@
     "source_priority": 2
   },
   {
-    "name": "La Rosa de Guadalupe (360p)",
-    "url": "https://app.viloud.tv/hls/channel/9c88161fe675b59d4b008c776f033960.m3u8",
+    "name": "La Rosa de Guadalupe (576p) [Not 24/7]",
+    "url": "http://192.168.1.36:8080/canal.m3u8",
     "logo": "https://i.imgur.com/tK9zOgo.png",
     "group": "Series",
     "source": "collected",
@@ -54354,17 +54728,6 @@
     "name": "La Septima (1080p)",
     "url": "https://cache2.zapitv.com/live/eds_c2/la_septima/dash_live_ez/la_septima.mpd",
     "logo": "https://static.wikia.nocookie.net/logopedia/images/8/8d/La_S%C3%A9ptima_2026_II.svg/revision/latest?cb=20261106050649",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "La Sultana del Este TV (720p) [Not 24/7]",
-    "url": "https://micanal.ovh/livestreams/544.EP3QGO4KPL66.m3u8",
-    "logo": "https://i.imgur.com/UNiyOvd.png",
     "group": "General",
     "source": "collected",
     "region": "other",
@@ -54454,17 +54817,6 @@
     "url": "https://live.lavozdemaria.com:3436/live/lavozdemarialive.m3u8",
     "logo": "https://i.imgur.com/Zv8CxZX.png",
     "group": "Religious",
-    "source": "collected",
-    "region": "usa",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "La Voz del Tropico (480p) [Geo-blocked]",
-    "url": "https://ss2.tvrdomi.com:1936/lavozdeltropico/lavozdeltropico/playlist.m3u8",
-    "logo": "https://i.imgur.com/DKDFpHt.png",
-    "group": "Music",
     "source": "collected",
     "region": "usa",
     "category": "综合",
@@ -56441,8 +56793,8 @@
     "source_priority": 2
   },
   {
-    "name": "Love Nature (1080p)",
-    "url": "https://aegis-cloudfront-1.tubi.video/6d6d0f24-8445-4b4c-bdf6-44f9e38beaa4/playlist.m3u8",
+    "name": "Love Nature (720p)",
+    "url": "https://jmp2.uk/plu-66df8a29b25d2b0008fc5fe0.m3u8",
     "logo": "https://tv.lovenature.com/wp-content/uploads/2024/10/LoveNature2024_Logo_full_colour-copy.png",
     "group": "Outdoor",
     "source": "collected",
@@ -56837,17 +57189,6 @@
     "source_priority": 2
   },
   {
-    "name": "Luna TV Canal 53 (720p)",
-    "url": "https://tv.wracanal10.com:3671/live/lunatvcanal53live.m3u8",
-    "logo": "https://i.imgur.com/EvX5aqI.png",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "Luxe TV (1080p)",
     "url": "http://103.154.3.101:5001/live/1736.m3u8",
     "logo": "https://i.imgur.com/24ehonx.png",
@@ -56881,8 +57222,8 @@
     "source_priority": 2
   },
   {
-    "name": "Luz Divina TV [Not 24/7]",
-    "url": "https://tv.wracanal10.com:3776/live/luzdivinatvlive.m3u8",
+    "name": "Luz Divina TV (1080p) [Not 24/7]",
+    "url": "https://streamtv.wnetwork.app/luzdivinatv.m3u8",
     "logo": "https://imgur.com/BHZw3PK.jpeg",
     "group": "Religious",
     "source": "collected",
@@ -58183,17 +58524,6 @@
     "url": "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-adhoc12/live_fullhd?offsetSeconds=0",
     "logo": "https://static.wikia.nocookie.net/logopedia/images/4/4e/TNLive2026.svg/revision/latest?cb=20261015062138",
     "group": "News",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Marla Vision (576p) [Not 24/7]",
-    "url": "https://soportedvb.click:3877/live/merlavisionlive.m3u8",
-    "logo": "https://www.vivalivetv.com/public/files/shows/0/1/3738-294x165-FFFFFF.jpg",
-    "group": "General",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -61072,6 +61402,17 @@
     "source_priority": 2
   },
   {
+    "name": "MIXIA TV (720p)",
+    "url": "https://51-170-59-73.sslip.io/tv/mixiatv.m3u8",
+    "logo": "https://www.mixiatv.com/_cdn/brand/mixiatv-app-icon-1024.png",
+    "group": "Entertainment;General",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Mixkurdy (1080p)",
     "url": "https://avr.host247.net/live/Mix-kurdy/playlist.m3u8",
     "logo": "https://i.imgur.com/WHeH5i7.png",
@@ -61551,17 +61892,6 @@
     "group": "General",
     "source": "collected",
     "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Montones TV (720p) [Not 24/7]",
-    "url": "https://183.giatvcdn.com/ssh101/ssh101/montonestv1/playlist.m3u8",
-    "logo": "https://montonestv.com/wp-content/uploads/2025/11/montones-logo.png",
-    "group": "Music",
-    "source": "collected",
-    "region": "usa",
     "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
@@ -63476,6 +63806,17 @@
     "group": "Music",
     "source": "collected",
     "region": "usa",
+    "category": "音乐",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "MusicPlus TV",
+    "url": "http://88.212.7.14/live/music_plus/index.m3u8",
+    "logo": "https://musicplustv.hu/assets/musicplus-logo-smooth.svg",
+    "group": "Undefined",
+    "source": "collected",
+    "region": "other",
     "category": "音乐",
     "source_name": "iptv-org-main",
     "source_priority": 2
@@ -68959,17 +69300,6 @@
     "source_priority": 2
   },
   {
-    "name": "Nueva Vision 14 (1080p) [Not 24/7]",
-    "url": "https://live20.bozztv.com/akamaissh101/ssh101/nuevavisionhd/playlist.m3u8",
-    "logo": "https://imgur.com/0fWQS53.png",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "Nueve TV (720p)",
     "url": "https://5ca9af4645e15.streamlock.net/nuevetv/videonuevetv/.m3u8",
     "logo": "https://i.imgur.com/3fzB7zY.png",
@@ -70995,7 +71325,7 @@
   },
   {
     "name": "Oplot TV (1080p) [Geo-blocked]",
-    "url": "http://31.131.141.195:8000/play/a006/index.m3u8",
+    "url": "http://31.131.139.253:9002/oplot_hd/index.m3u8",
     "logo": "https://i.imgur.com/RvUkId2.png",
     "group": "News",
     "source": "collected",
@@ -71005,8 +71335,8 @@
     "source_priority": 2
   },
   {
-    "name": "Oplot TV SD (1080p) [Geo-blocked]",
-    "url": "http://31.131.139.253:9002/oplot_hd/index.m3u8",
+    "name": "Oplot TV Khartsyzsk (1080p) [Geo-blocked]",
+    "url": "http://31.131.141.195:8000/play/a006/index.m3u8",
     "logo": "https://i.imgur.com/RvUkId2.png",
     "group": "News",
     "source": "collected",
@@ -71346,6 +71676,17 @@
     "source_priority": 2
   },
   {
+    "name": "OSN Showcase Classics (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/ar/ae/osn/showcase_classics/index.m3u8",
+    "logo": "https://www.ooredoo.qa/web/wp-content/uploads/2025/01/OSNtv-Showcase-classic-494-wob.png",
+    "group": "General",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "OSN Yahala (1080p)",
     "url": "http://edge01.cdn.omxx.net/live/ar/ae/osn/yahala/index.m3u8",
     "logo": "https://i.imgur.com/FHyYEDC.png",
@@ -71625,17 +71966,6 @@
     "url": "https://hls.oxir.live/hls/stream.m3u8",
     "logo": "https://i.imgur.com/MGMhUDx.png",
     "group": "Entertainment",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "OxiTV (720p) [Not 24/7]",
-    "url": "https://streamunoapp.com:3520/live/oxitvcanal36live.m3u8",
-    "logo": "https://www.vivalivetv.com/public/files/shows/0/1/3801-294x165-FFFFFF.jpg",
-    "group": "General",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -78246,7 +78576,7 @@
     "name": "Portlandia (1080p)",
     "url": "https://amc-portlandia-1-us.vizio.wurl.tv/playlist.m3u8",
     "logo": "https://i.imgur.com/I4KDvu9.png",
-    "group": "Undefined",
+    "group": "Comedy",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -80476,17 +80806,6 @@
     "source_priority": 2
   },
   {
-    "name": "R Television [Not 24/7]",
-    "url": "https://vdopanel.jlahozconsulting.com/p/3142/hybrid/play.m3u8",
-    "logo": "https://www.vivalivetv.com/public/files/shows/0/1/3039-294x165-FFFFFF.jpg",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
     "name": "R&E TV (480p) [Not 24/7]",
     "url": "https://cloud2.streaminglivehd.com:1936/8072/8072/playlist.m3u8",
     "logo": "https://i.imgur.com/HpKQYp3.png",
@@ -81524,7 +81843,7 @@
     "name": "Real America's Voice (1080p)",
     "url": "https://stream.weathernationtv.com/RAVStirr_poekxujeisurekugzezyg/O1/playlistSCTE35.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Logo_Real_America%27s_Voice.svg/960px-Logo_Real_America%27s_Voice.svg.png",
-    "group": "Undefined",
+    "group": "News",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -81535,7 +81854,7 @@
     "name": "Real America's Voice KPVM-LD (1080p)",
     "url": "https://2-fss-2.streamhoster.com/pl_118/206858-4404454-1/playlist.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Logo_Real_America%27s_Voice.svg/960px-Logo_Real_America%27s_Voice.svg.png",
-    "group": "Undefined",
+    "group": "News",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -83349,18 +83668,7 @@
   },
   {
     "name": "RNN (720p) [Not 24/7]",
-    "url": "https://2-fss-2.streamhoster.com/pl_138/206532-6829902-1/playlist.m3u8",
-    "logo": "https://i.imgur.com/12Z9qPw.png",
-    "group": "News",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "RNN DOS (720p) [Not 24/7]",
-    "url": "https://2-fss-2.streamhoster.com/pl_138/206532-6829912-1/playlist.m3u8",
+    "url": "https://live.obitv.com.do/canal27.m3u8",
     "logo": "https://i.imgur.com/12Z9qPw.png",
     "group": "News",
     "source": "collected",
@@ -84437,8 +84745,8 @@
     "source_priority": 2
   },
   {
-    "name": "RTP (Italy) (404p)",
-    "url": "https://flash2.xdevel.com/rtptv/rtptv/playlist.m3u8",
+    "name": "RTP (Italy) (720p)",
+    "url": "http://flash2.xdevel.com/rtptv/rtptv/playlist.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/it/thumb/8/86/Logo_Radio_Televisione_Peloritana.svg/512px-Logo_Radio_Televisione_Peloritana.svg.png",
     "group": "Undefined",
     "source": "collected",
@@ -85307,7 +85615,7 @@
   },
   {
     "name": "Russia-1 (1080p)",
-    "url": "http://live-gtrk.smotrim.ru/vgtrk/maykop/russia1-hd/index.m3u8",
+    "url": "http://edge01.cdn.omxx.net/live/ru/ru/unit/rossiya_1_hd/index.m3u8",
     "logo": "https://i.imgur.com/Osd2JHL.png",
     "group": "General",
     "source": "collected",
@@ -87674,7 +87982,7 @@
     "name": "SEC Network (1080p)",
     "url": "http://23.237.104.106:8080/USA_SEC_NETWORK/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/SEC_Network_logo.svg/960px-SEC_Network_logo.svg.png",
-    "group": "Undefined",
+    "group": "Sports",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -90402,7 +90710,7 @@
     "name": "Sony Channel (Argentina) (1080p)",
     "url": "http://138.121.15.230:9002/SONY/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Sony_Channel_Logo.png/960px-Sony_Channel_Logo.png",
-    "group": "Undefined",
+    "group": "Movies",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -90413,7 +90721,7 @@
     "name": "Sony Channel (Brazil) (720p)",
     "url": "http://170.83.16.50/SONY_CHANNEL/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Sony_Channel_Logo.png/960px-Sony_Channel_Logo.png",
-    "group": "Undefined",
+    "group": "Movies",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -90424,7 +90732,7 @@
     "name": "Sony Channel (Mexico) (720p)",
     "url": "https://streaming.onnethn.com/SONY_HD/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Sony_Channel_Logo.png/960px-Sony_Channel_Logo.png",
-    "group": "Undefined",
+    "group": "Movies",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -90435,7 +90743,7 @@
     "name": "Sony Channel Andes (1080p)",
     "url": "http://15.204.246.24:8080/SonyHD/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Sony_Channel_Logo.png/960px-Sony_Channel_Logo.png",
-    "group": "Undefined",
+    "group": "Movies",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -90446,7 +90754,7 @@
     "name": "Sony Channel Andes HD (1080p)",
     "url": "https://cdnbarinas.tvzamora.com/sony/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Sony_Channel_Logo.png/960px-Sony_Channel_Logo.png",
-    "group": "Undefined",
+    "group": "Movies",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -91456,7 +91764,7 @@
   },
   {
     "name": "Sportitalia (1080p)",
-    "url": "https://edge-001.streamup.eu/sportitalia/sihd_abr/playlist.m3u8",
+    "url": "https://distribution.sportitalialive.it/sportitalia/sihd_abr2/playlist.m3u8",
     "logo": "https://i.imgur.com/0CJGGgd.png",
     "group": "Sports",
     "source": "collected",
@@ -92544,6 +92852,17 @@
     "source_priority": 2
   },
   {
+    "name": "Stingray Stargaze (1080p)",
+    "url": "https://aka-live1050.delivery.roku.com/e315a33c-9101-4e32-b6ee-34fdc2988e17/t2-origin/out/v1/live.m3u8",
+    "logo": "https://www.stingray.com/wp-content/uploads/2026/01/stargaze_logo_200x98.png",
+    "group": "Music",
+    "source": "collected",
+    "region": "usa",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "Stingray The Spa (1080p)",
     "url": "https://lotus.stingray.com/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8",
     "logo": "https://i.imgur.com/ywAN923.png",
@@ -92842,7 +93161,7 @@
   },
   {
     "name": "Studio Universal Latin America (1080p)",
-    "url": "http://15.204.246.24:8080/StudioUniversalHD/index.m3u8",
+    "url": "http://138.121.15.230:9002/STUDIO-UNIVERSAL/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/StudioUniversal2016.png/960px-StudioUniversal2016.png",
     "group": "Undefined",
     "source": "collected",
@@ -93505,6 +93824,17 @@
     "url": "https://video1.getstreamhosting.com:1936/8398/8398/playlist.m3u8",
     "logo": "https://i.imgur.com/uTNmSWE.png",
     "group": "Culture;Family",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "SuperTennis (1080p)",
+    "url": "https://live-embed.supertennix.hiway.media/restreamer/supertennix_client/gpu-a-c0-16/restreamer/outgest/aa3673f1-e178-44a9-a947-ef41db73211a/manifest.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/it/thumb/6/6a/SuperTennis_-_Logo_2016.svg/960px-SuperTennis_-_Logo_2016.svg.png",
+    "group": "Sports",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -95327,6 +95657,17 @@
     "source_priority": 2
   },
   {
+    "name": "TCM Cinema (720p)",
+    "url": "http://edge01.cdn.omxx.net/live/fr/fr/unit/tcm_cinema/index.m3u8",
+    "logo": "https://i.imgur.com/fT4XxM6.png",
+    "group": "Movies",
+    "source": "collected",
+    "region": "other",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
     "name": "TCM Latin America (1080p)",
     "url": "http://181.78.14.26:4000/play/a04d/index.m3u8",
     "logo": "https://i.imgur.com/QpDkrmT.png",
@@ -95782,17 +96123,6 @@
     "url": "http://200.122.223.13:55000/play/tele-amiga-ses-6/index.m3u8",
     "logo": "https://i.imgur.com/gBZFZNv.png",
     "group": "Culture",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Tele Antillas (480p)",
-    "url": "https://hls.tvabierta.net/hls/010.m3u8",
-    "logo": "https://i.imgur.com/G1pJZkC.png",
-    "group": "General",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -96614,18 +96944,7 @@
     "source_priority": 2
   },
   {
-    "name": "Telefuturo (Dominican Republic) (480p) [Not 24/7]",
-    "url": "https://hls.tvabierta.net/hls/023.m3u8",
-    "logo": "https://i.imgur.com/QpnctoU.png",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Telefuturo (Paraguay) (1080p)",
+    "name": "Telefuturo (1080p)",
     "url": "http://158.172.217.18:8000/play/a0ns/index.m3u8",
     "logo": "https://i.imgur.com/6lVrFvb.png",
     "group": "General",
@@ -96925,17 +97244,6 @@
     "name": "Telemedellin (1080p)",
     "url": "http://181.78.82.130:8000/play/a0ru/index.m3u8",
     "logo": "https://i.imgur.com/6NGOIhH.png",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Telemedios Canal 8 (1080p) [Not 24/7]",
-    "url": "https://hls.tvabierta.net/hls/008.m3u8",
-    "logo": "https://i.imgur.com/xhEAw7z.png",
     "group": "General",
     "source": "collected",
     "region": "other",
@@ -97707,17 +98015,6 @@
     "url": "http://ts2000tv.streaming.nextware.it:8081/ts2000tv/ts2000tv/playlist.m3u8",
     "logo": "https://i.imgur.com/cfexNL9.png",
     "group": "Undefined",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Teleuniverso (720p) [Not 24/7]",
-    "url": "https://hls.tvabierta.net/hls/029.m3u8",
-    "logo": "https://i.imgur.com/gQev8ST.png",
-    "group": "General",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -100123,8 +100420,8 @@
     "source_priority": 2
   },
   {
-    "name": "TL+ Santa Ana (720p) [Not 24/7]",
-    "url": "https://cdn.40mediagroup.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/mono.ts.m3u8",
+    "name": "TL+ Santa Ana (1080p) [Not 24/7]",
+    "url": "https://cdn.40mediagroup.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/master.m3u8",
     "logo": "https://www.image2url.com/r2/default/images/1795924796022-1a18d099-da37-471c-b2ab-0f6da5e1a222.png",
     "group": "Animation;Entertainment;Family;General;Series",
     "source": "collected",
@@ -100555,7 +100852,7 @@
     "name": "TNT Latin America (1080p)",
     "url": "http://45.171.64.30:6060/play/a03i/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/TNT_Logo_2016.svg/960px-TNT_Logo_2016.svg.png",
-    "group": "Undefined",
+    "group": "General",
     "source": "collected",
     "region": "usa",
     "category": "综合",
@@ -100566,7 +100863,7 @@
     "name": "TNT Latin America Argentina (1080p)",
     "url": "http://45.134.141.161:2200/ARG/TNT/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/TNT_Logo_2016.svg/960px-TNT_Logo_2016.svg.png",
-    "group": "Undefined",
+    "group": "General",
     "source": "collected",
     "region": "usa",
     "category": "综合",
@@ -100577,7 +100874,7 @@
     "name": "TNT Latin America Brazil (720p)",
     "url": "https://streaming.sattvgo.com.br/TNT_HD/playlist.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/TNT_Logo_2016.svg/960px-TNT_Logo_2016.svg.png",
-    "group": "Undefined",
+    "group": "General",
     "source": "collected",
     "region": "usa",
     "category": "综合",
@@ -100588,7 +100885,7 @@
     "name": "TNT Latin America Colombia (1080p)",
     "url": "http://181.78.211.244:8005/play/a09g/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/TNT_Logo_2016.svg/960px-TNT_Logo_2016.svg.png",
-    "group": "Undefined",
+    "group": "General",
     "source": "collected",
     "region": "usa",
     "category": "综合",
@@ -100599,7 +100896,7 @@
     "name": "TNT Latin America Pacific (1080p)",
     "url": "https://cdnbarinas.tvzamora.com/tnthd/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/TNT_Logo_2016.svg/960px-TNT_Logo_2016.svg.png",
-    "group": "Undefined",
+    "group": "General",
     "source": "collected",
     "region": "usa",
     "category": "综合",
@@ -100651,29 +100948,7 @@
     "source_priority": 2
   },
   {
-    "name": "TNT Sports (Argentina)",
-    "url": "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/86.m3u8",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/TNT_Sports_2021_logo.svg/960px-TNT_Sports_2021_logo.svg.png",
-    "group": "Sports",
-    "source": "collected",
-    "region": "usa",
-    "category": "体育",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "TNT Sports (Argentina) SD (576p)",
-    "url": "http://181.78.79.131:8000/play/a0mo",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/TNT_Sports_2021_logo.svg/960px-TNT_Sports_2021_logo.svg.png",
-    "group": "Sports",
-    "source": "collected",
-    "region": "usa",
-    "category": "体育",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "TNT Sports (Chile) (480p)",
+    "name": "TNT Sports (480p)",
     "url": "http://205.235.6.29:8000/play/a0xa/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/TNT_Sports_2021_logo.svg/960px-TNT_Sports_2021_logo.svg.png",
     "group": "Sports",
@@ -101014,8 +101289,8 @@
     "source_priority": 2
   },
   {
-    "name": "Top Crime [Geo-blocked]",
-    "url": "https://live3-mediaset-it.akamaized.net/content/hls_h0_clr_vos/live/channel(lt)/index.m3u8",
+    "name": "Top Crime (1080p) [Geo-blocked]",
+    "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-lt/lt-clr.isml/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Top_Crime_-_Logo_2013.svg/960px-Top_Crime_-_Logo_2013.svg.png",
     "group": "Series",
     "source": "collected",
@@ -101113,8 +101388,8 @@
     "source_priority": 2
   },
   {
-    "name": "Tora Canal 69",
-    "url": "https://tv.wracanal10.com:3012/live/latoratvlive.m3u8",
+    "name": "Tora Canal 69 (1080p)",
+    "url": "https://streamtv.wnetwork.app/latoratv.m3u8",
     "logo": "https://latoratv69.com.do/wp-content/themes/bootscore/assets/img/logo-tora-tv.png",
     "group": "General",
     "source": "collected",
@@ -101185,17 +101460,6 @@
     "group": "Religious",
     "source": "collected",
     "region": "usa",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Total Crime (1080p)",
-    "url": "https://aegis-cloudfront-1.tubi.video/b062c287-a170-47df-99e4-f5dcd441ee59/playlist.m3u8",
-    "logo": "https://images.pluto.tv/channels/62e93b8eb8e02600071f8b1d/colorLogoPNG_1731000193486.png",
-    "group": "Documentary",
-    "source": "collected",
-    "region": "other",
     "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
@@ -101578,7 +101842,7 @@
     "name": "Tribeca Channel (1080p) [Geo-blocked]",
     "url": "https://amg02042-amg02042c43-vizio-us-11531.playouts.now.amagi.tv/playlist.m3u8",
     "logo": "https://i.imgur.com/JCpFAll.png",
-    "group": "Undefined",
+    "group": "Movies",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -102029,7 +102293,7 @@
     "name": "truTV (720p) [Geo-blocked]",
     "url": "https://turnerlive.warnermediacdn.com/hls/live/2023176/trueast/slate/VIDEO_0_3564000.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/TruTV_2014.svg/960px-TruTV_2014.svg.png",
-    "group": "Undefined",
+    "group": "General",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -102040,7 +102304,7 @@
     "name": "truTV West (720p) [Geo-blocked]",
     "url": "https://turnerlive.warnermediacdn.com/hls/live/2023178/truwest/slate/VIDEO_0_3564000.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/TruTV_2014.svg/960px-TruTV_2014.svg.png",
-    "group": "Undefined",
+    "group": "General",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -102205,7 +102469,7 @@
     "name": "TUDN (Mexico) (1080p)",
     "url": "https://streaming.alwaysdata.net/tudn.php",
     "logo": "https://i.imgur.com/oT5CAvd.png",
-    "group": "Undefined",
+    "group": "Sports",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -102216,7 +102480,7 @@
     "name": "TUDN (United States) (1080p) [Geo-blocked]",
     "url": "https://streaming-live-fcdn.api.prd.univisionnow.com/tudn/tudn.isml/hls/tudn.m3u8",
     "logo": "https://i.imgur.com/oT5CAvd.png",
-    "group": "Undefined",
+    "group": "Sports",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -102294,17 +102558,6 @@
     "url": "https://183.giatvcdn.com/giatvplayout7/giatv-208343/playlist.m3u8",
     "logo": "https://gia.tv/streams/pptv/208343.jpg",
     "group": "Entertainment",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Turismo RDTV (720p) [Not 24/7]",
-    "url": "https://5790d294af2dc.streamlock.net/yosoyturismotv/live/playlist.m3u8",
-    "logo": "https://www.vivalivetv.com/public/files/shows/0/1/3800-294x165-FFFFFF.jpg",
-    "group": "Travel",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -110046,7 +110299,7 @@
   },
   {
     "name": "Universal TV Latin America (1080p)",
-    "url": "http://15.204.246.24:8080/UniversalHD/index.m3u8",
+    "url": "http://138.121.15.230:9002/UNIVERSAL-CHANNEL/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Universal_TV_logo.svg/960px-Universal_TV_logo.svg.png",
     "group": "Undefined",
     "source": "collected",
@@ -111939,6 +112192,17 @@
   {
     "name": "viju TV1000 action (576p)",
     "url": "https://fs.uplink.kz/viju_tv1000_action/mono.m3u8?token=onlinetv",
+    "logo": "https://i.imgur.com/TMmyuzh.png",
+    "group": "Movies",
+    "source": "collected",
+    "region": "southeast_asia",
+    "category": "综合",
+    "source_name": "iptv-org-main",
+    "source_priority": 2
+  },
+  {
+    "name": "viju TV1000 action HD (1080p)",
+    "url": "http://edge01.cdn.omxx.net/live/ru/ru/unit/tv1000_action_hd/index.m3u8",
     "logo": "https://i.imgur.com/TMmyuzh.png",
     "group": "Movies",
     "source": "collected",
@@ -115548,7 +115812,7 @@
     "name": "Yu-Gi-Oh! en espanol (1080p)",
     "url": "https://amg01796-amg01796c18-rakuten-es-7491.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-yugiohees-rakutenes/playlist.m3u8",
     "logo": "https://i.imgur.com/VH8RiHg.png",
-    "group": "Undefined",
+    "group": "Animation",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -115780,17 +116044,6 @@
     "url": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8",
     "logo": "https://i.imgur.com/o0eevnb.png",
     "group": "Undefined",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "ZAS TV",
-    "url": "https://cloud5.zastv.net/hls/zastv.m3u8",
-    "logo": "https://www.vivalivetv.com/public/files/shows/0/1/4058-294x165-FFFFFF.jpg",
-    "group": "General",
     "source": "collected",
     "region": "other",
     "category": "综合",
@@ -116388,17 +116641,6 @@
     "source": "collected",
     "region": "other",
     "category": "新闻",
-    "source_name": "iptv-org-main",
-    "source_priority": 2
-  },
-  {
-    "name": "Zinc Nombre TV (720p) [Not 24/7]",
-    "url": "https://5790d294af2dc.streamlock.net/zincnombretv/live/playlist.m3u8",
-    "logo": "https://www.vivalivetv.com/public/files/shows/0/1/3751-294x165-FFFFFF.jpg",
-    "group": "General",
-    "source": "collected",
-    "region": "other",
-    "category": "综合",
     "source_name": "iptv-org-main",
     "source_priority": 2
   },
@@ -118145,6 +118387,30 @@
     "source": "collected",
     "region": "china",
     "is_cctv": true,
+    "category": "综合",
+    "source_name": "Kimentanm-iptv",
+    "source_priority": 2
+  },
+  {
+    "name": "贵州卫视",
+    "url": "http://101.35.240.114:88/live.php?id=贵州卫视4K",
+    "logo": "",
+    "group": "4K8K频道",
+    "source": "collected",
+    "region": "china",
+    "is_cctv": false,
+    "category": "综合",
+    "source_name": "Kimentanm-iptv",
+    "source_priority": 2
+  },
+  {
+    "name": "重庆卫视",
+    "url": "http://101.35.240.114:88/live.php?id=重庆卫视4K",
+    "logo": "",
+    "group": "4K8K频道",
+    "source": "collected",
+    "region": "china",
+    "is_cctv": false,
     "category": "综合",
     "source_name": "Kimentanm-iptv",
     "source_priority": 2
