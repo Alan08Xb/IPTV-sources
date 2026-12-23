@@ -13,11 +13,9 @@ git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 git worktree add --detach -q "$wt" HEAD
 cd "$wt"
 
-if git rev-parse --verify -q origin/gh-pages >/dev/null 2>&1; then
-  git reset -q --hard origin/gh-pages
-else
-  git checkout -q --orphan gh-pages
-fi
+# 全量替换：删除旧本地分支后 orphan 重建（不需要 fetch 旧内容）
+git branch -D gh-pages 2>/dev/null || true
+git checkout -q --orphan gh-pages
 
 # 清空工作区（保留 .git），放入新产物
 git rm -rfq . 2>/dev/null || true
