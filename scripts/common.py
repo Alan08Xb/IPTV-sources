@@ -180,14 +180,14 @@ def parse_txt(text: str):
         if line.startswith("#"):
             group = line.lstrip("#").strip() if not line.startswith("#EXT") else group
             continue
-        url = _URL_RE.search(line)
-        if not url:
+        m = _URL_RE.search(line)
+        if not m:
             continue
-        url = url.group(0)
+        url = m.group(0)
         # 逗号分隔：name,url 或 url,name
         name = "unknown"
-        left = line[:url.start()].strip(" ,，")
-        right = line[url.end():].strip(" ,，")
+        left = line[:m.start()].strip(" ,，")
+        right = line[m.end():].strip(" ,，")
         if left:
             name = left
         elif right:
