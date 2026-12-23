@@ -1,390 +1,288 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-生成分类M3U播放列表 - 简化输出版
+生成 M3U 播放列表（输出到 output/，由 workflow 发布到 gh-pages 分支）。
+
+核心改进（对应评审建议）：
+1. 测速结果 = 真实拉流吞吐（speed_kbps）+ 码率/分辨率（probe.py 产出），
+   不再是"播放列表文本下载速度"；
+2. 名称清洗：去掉 (720p)/[Geo-blocked]/HD 等标注，展示名干净；
+3. 去重：按清洗后名称归一化，每频道保留最多 backup_per_channel 个源（主+备）；
+4. group-title 用中文分类，不再用源里混杂的英文分组；
+5. tvg-id 映射 + #EXTM3U x-tvg-url，可接 EPG；
+6. 排序稳定（按名称，不按速度），频道顺序不随每次运行抖动；
+7. 失败保护：有效频道数 < 上次 50% 或 < 绝对下限 → 不生成、退出码 2，
+   workflow 检测到后跳过发布，绝不用空列表覆盖线上数据；
+8. state.json 记录 fail_count / last_seen / best_speed，供下次跳过死链。
+
+退出码：0=成功，2=疑似异常（守护触发，不发布）。
 """
 
 import json
 import os
 import re
 import sys
-import glob
-from datetime import datetime
+import traceback
 from collections import defaultdict
+from datetime import datetime, timedelta, timezone
 
-class M3UGenerator:
-    def __init__(self, channels_file=None):
-        with open('config/sources.json', 'r', encoding='utf-8') as f:
-            self.config = json.load(f)
-        
-        if channels_file is None:
-            if os.path.exists('output/valid_channels_latest.json'):
-                channels_file = 'output/valid_channels_latest.json'
-            else:
-                files = glob.glob('output/valid_channels_*.json')
-                if files:
-                    channels_file = max(files)
-                else:
-                    files = glob.glob('output/all_channels.json')
-                    if files:
-                        channels_file = max(files)
-        
-        if channels_file and os.path.exists(channels_file):
-            with open(channels_file, 'r', encoding='utf-8') as f:
-                self.channels = json.load(f)
-            print(f"加载频道: {len(self.channels)} 个")
-        else:
-            print("警告: 未找到频道数据")
-            self.channels = []
-    
-    def generate_m3u_header(self, name, count=0):
-        header = f'#EXTM3U\n'
-        header += f'#PLAYLIST:{name}\n'
-        header += f'# Generated: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}\n'
-        if count > 0:
-            header += f'# Channels: {count}\n'
-        return header
-    
-    def generate_channel_entry(self, channel):
-        name = channel.get('name', 'Unknown')
-        url = channel.get('url', '')
-        logo = channel.get('logo', '')
-        group = channel.get('group', channel.get('category', '综合'))
-        speed = channel.get('speed', 0)
-        region = channel.get('region', '')
-        
-        extinf = f'#EXTINF:-1'
-        if logo:
-            extinf += f' tvg-logo="{logo}"'
-        extinf += f' group-title="{group}"'
-        if speed > 0:
-            extinf += f' tvg-speed="{speed:.0f}KB/s"'
-        extinf += f',{name}'
-        
-        return f'{extinf}\n{url}\n'
-    
-    def normalize_channel_name(self, name):
-        name = name.strip()
-        name = re.sub(r'[【】\[\]\(\)（）]', '', name)
-        name = re.sub(r'\s+', '', name)
-        name = name.replace('CCTV-', 'CCTV').replace('CCTV ', 'CCTV')
-        name = name.replace('HD', '').replace('高清', '').replace('标清', '')
-        name = name.replace('超清', '').replace('4K', '').replace('1080P', '').replace('720P', '')
-        name = re.sub(r'\[.*?\]', '', name)
-        name = re.sub(r'【.*?】', '', name)
-        name = re.sub(r'\(.*?\)', '', name)
-        return name.upper().strip()
-    
-    def deduplicate_channels(self, channels):
-        """智能去重，同名保留最快的"""
-        channel_map = {}
-        for ch in channels:
-            norm = self.normalize_channel_name(ch.get('name', 'Unknown'))
-            if norm not in channel_map or ch.get('speed', 0) > channel_map[norm].get('speed', 0):
-                channel_map[norm] = ch
-        deduped = list(channel_map.values())
-        print(f"  去重: {len(channels)} -> {len(deduped)}")
-        return deduped
-    
-    def get_speed_tier(self, speed):
-        tiers = self.config.get('speed_tiers', {'high': 1000, 'medium': 500, 'low': 150})
-        if speed >= tiers.get('high', 1000):
-            return 'high'
-        elif speed >= tiers.get('medium', 500):
-            return 'medium'
-        elif speed >= tiers.get('low', 150):
-            return 'low'
-        return 'failed'
-    
-    def filter_speed(self, channels, tiers):
-        return [ch for ch in channels if self.get_speed_tier(ch.get('speed', 0)) in tiers]
-    
-    def save_m3u(self, filename, name, channels):
-        """保存M3U文件，自动覆盖"""
-        os.makedirs('output', exist_ok=True)
-        filepath = f'output/{filename}'
-        content = self.generate_m3u_header(name, len(channels))
-        for ch in channels:
-            content += self.generate_channel_entry(ch)
-        with open(filepath, 'w', encoding='utf-8') as f:
-            f.write(content)
-        return filepath
-    
-    # ==================== 完整版 ====================
-    
-    def generate_all(self):
-        """完整版：去重 + 剔除低速(<150KB/s)"""
-        deduped = self.deduplicate_channels(self.channels)
-        filtered = self.filter_speed(deduped, ['high', 'medium', 'low'])
-        filtered.sort(key=lambda x: x.get('speed', 0), reverse=True)
-        
-        high = len([ch for ch in filtered if ch.get('speed', 0) >= 1000])
-        mid = len([ch for ch in filtered if 500 <= ch.get('speed', 0) < 1000])
-        low = len([ch for ch in filtered if 150 <= ch.get('speed', 0) < 500])
-        
-        self.save_m3u('all.m3u', '全部频道', filtered)
-        print(f"  ✅ all.m3u: {len(filtered)} 个 (高速:{high} 中速:{mid} 低速:{low})")
-    
-    # ==================== 中国大陆 ====================
-    
-    def generate_china(self):
-        """中国大陆：高速+中速"""
-        china = [ch for ch in self.channels if ch.get('region') == 'china']
-        deduped = self.deduplicate_channels(china)
-        filtered = self.filter_speed(deduped, ['high', 'medium'])
-        filtered.sort(key=lambda x: x.get('speed', 0), reverse=True)
-        
-        self.save_m3u('china.m3u', '中国大陆频道', filtered)
-        
-        cctv = len([ch for ch in filtered if 'CCTV' in ch.get('name', '').upper()])
-        sat = len([ch for ch in filtered if '卫视' in ch.get('name', '')])
-        print(f"  ✅ china.m3u: {len(filtered)} 个 (CCTV:{cctv} 卫视:{sat})")
-    
-    # ==================== 东亚 ====================
-    
-    def generate_east_asia(self):
-        """东亚：港澳台+韩国+日本+东南亚，仅高速"""
-        east_asia_regions = ['hongkong', 'taiwan', 'macau', 'japan', 'korea', 'southeast_asia']
-        
-        east_asia = [ch for ch in self.channels if ch.get('region') in east_asia_regions]
-        deduped = self.deduplicate_channels(east_asia)
-        filtered = self.filter_speed(deduped, ['high'])
-        filtered.sort(key=lambda x: x.get('speed', 0), reverse=True)
-        
-        self.save_m3u('east_asia.m3u', '东亚频道', filtered)
-        
-        region_counts = defaultdict(int)
-        for ch in filtered:
-            region_counts[ch.get('region', 'other')] += 1
-        detail = ', '.join([f'{r}:{c}' for r, c in sorted(region_counts.items())])
-        print(f"  ✅ east_asia.m3u: {len(filtered)} 个 ({detail})")
-    
-    # ==================== 海外高速 ====================
-    
-    def generate_overseas_highspeed(self):
-        """海外高速：除中国大陆外的所有地区，仅高速"""
-        overseas = [ch for ch in self.channels if ch.get('region') != 'china']
-        deduped = self.deduplicate_channels(overseas)
-        filtered = self.filter_speed(deduped, ['high'])
-        filtered.sort(key=lambda x: x.get('speed', 0), reverse=True)
-        
-        self.save_m3u('overseas_highspeed.m3u', '海外高速频道', filtered)
-        
-        region_counts = defaultdict(int)
-        for ch in filtered:
-            region_counts[ch.get('region', 'other')] += 1
-        detail = ', '.join([f'{r}:{c}' for r, c in sorted(region_counts.items())])
-        print(f"  ✅ overseas_highspeed.m3u: {len(filtered)} 个 ({detail})")
-    
-    # ==================== 按类别 ====================
-    
-    def generate_by_category(self):
-        """按类别生成"""
-        deduped = self.deduplicate_channels(self.channels)
-        filtered = self.filter_speed(deduped, ['high', 'medium', 'low'])
-        
-        categories = defaultdict(list)
-        for ch in filtered:
-            cat = ch.get('category', '综合')
-            categories[cat].append(ch)
-        
-        emoji = {
-            '新闻': '📰', '体育': '⚽', '影视': '🎬', '综艺': '🎭',
-            '少儿': '🧒', '音乐': '🎵', '纪录片': '🎥', '教育': '📚', '综合': '📺'
-        }
-        
-        for cat in sorted(categories.keys()):
-            chs = categories[cat]
-            chs.sort(key=lambda x: x.get('speed', 0), reverse=True)
-            filename = f'category_{cat}.m3u'
-            self.save_m3u(filename, f'{cat}频道', chs)
-            print(f"  ✅ {filename}: {len(chs)} 个")
-    
-    # ==================== 飞牛优化版 ====================
-    
-    def generate_feiniu(self):
-        """飞牛优化版：CCTV≤30, 卫视≤50, 海外≤170(每区3-20)"""
-        cctv_max = 30
-        satellite_max = 50
-        overseas_max = 170
-        per_min = 3
-        per_max = 20
-        
-        overseas_regions = ['hongkong', 'taiwan', 'macau', 'southeast_asia', 'japan', 'korea', 'usa']
-        
-        deduped = self.deduplicate_channels(self.channels)
-        
-        # 中国大陆：高速+中速
-        china = [ch for ch in deduped if ch.get('region') == 'china']
-        china = self.filter_speed(china, ['high', 'medium'])
-        
-        cctv_list, satellite_list, other_list = [], [], []
-        for ch in china:
-            name = ch.get('name', '')
-            if 'CCTV' in name.upper() or '央视' in name:
-                cctv_list.append(ch)
-            elif '卫视' in name:
-                satellite_list.append(ch)
-            else:
-                other_list.append(ch)
-        
-        cctv_list.sort(key=lambda x: self._cctv_sort_key(x.get('name', '')))
-        satellite_list.sort(key=lambda x: x.get('speed', 0), reverse=True)
-        other_list.sort(key=lambda x: x.get('speed', 0), reverse=True)
-        
-        china_selected = cctv_list[:cctv_max] + satellite_list[:satellite_max] + other_list[:30]
-        
-        # 海外：仅高速，每区3-20个
-        region_high = {}
-        for region in overseas_regions:
-            chs = [ch for ch in deduped if ch.get('region') == region]
-            chs = self.filter_speed(chs, ['high'])
-            chs = self._dedup_by_name(chs)
-            chs.sort(key=lambda x: x.get('speed', 0), reverse=True)
-            region_high[region] = chs
-        
-        # 第一轮：每区至少per_min
-        round1 = {}
-        for region in overseas_regions:
-            take = min(per_min, len(region_high[region]))
-            round1[region] = region_high[region][:take]
-        
-        used = sum(len(v) for v in round1.values())
-        remaining = overseas_max - used
-        
-        # 第二轮：按速度分配
-        candidates = []
-        for region in overseas_regions:
-            taken = len(round1[region])
-            for ch in region_high[region][taken:per_max]:
-                candidates.append((region, ch))
-        candidates.sort(key=lambda x: x[1].get('speed', 0), reverse=True)
-        
-        round2 = defaultdict(list)
-        for region, ch in candidates[:remaining]:
-            round2[region].append(ch)
-        
-        overseas_selected = []
-        for region in overseas_regions:
-            region_chs = round1[region] + round2[region]
-            overseas_selected.extend(region_chs[:per_max])
-        
-        if len(overseas_selected) > overseas_max:
-            overseas_selected.sort(key=lambda x: x.get('speed', 0), reverse=True)
-            overseas_selected = overseas_selected[:overseas_max]
-        
-        # 合并排序
-        all_chs = china_selected + overseas_selected
-        all_chs = self._final_sort(all_chs)
-        
-        self.save_m3u('feiniu.m3u', '飞牛影视专用精选', all_chs)
-        
-        # 统计
-        china_count = len([ch for ch in all_chs if ch.get('region') == 'china'])
-        overseas_count = len([ch for ch in all_chs if ch.get('region') != 'china'])
-        print(f"  ✅ feiniu.m3u: {len(all_chs)} 个 (大陆:{china_count} 海外:{overseas_count})")
-    
-    # ==================== 辅助方法 ====================
-    
-    def _dedup_by_name(self, channels):
-        name_map = {}
-        for ch in channels:
-            norm = self.normalize_channel_name(ch.get('name', ''))
-            if norm not in name_map or ch.get('speed', 0) > name_map[norm].get('speed', 0):
-                name_map[norm] = ch
-        return list(name_map.values())
-    
-    def _cctv_sort_key(self, name):
-        match = re.search(r'CCTV[-\s]*(\d+)', name, re.IGNORECASE)
-        if match:
-            return (1, int(match.group(1)))
-        return (2, 0) if 'CCTV' in name.upper() else (3, 0)
-    
-    def _final_sort(self, channels):
-        region_order = {'china':1, 'hongkong':2, 'taiwan':3, 'macau':4,
-                        'japan':5, 'korea':6, 'usa':7, 'southeast_asia':8}
-        def key(ch):
-            name = ch.get('name', '')
-            region = ch.get('region', 'other')
-            speed = ch.get('speed', 0)
-            if 'CCTV' in name.upper():
-                m = re.search(r'CCTV[-\s]*(\d+)', name, re.IGNORECASE)
-                return (0, int(m.group(1)) if m else 99, -speed)
-            if '卫视' in name:
-                return (1, region_order.get(region, 99), -speed)
-            if region == 'china':
-                return (2, 0, -speed)
-            return (3, region_order.get(region, 99), -speed)
-        return sorted(channels, key=key)
-    
-    # ==================== 主流程 ====================
-    
-    def run(self):
-        print(f"\n{'='*60}")
-        print(f"🚀 生成所有播放列表")
-        print(f"   时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-        print(f"{'='*60}\n")
-        
-        print("📦 完整版 (去重+剔除低速<150KB/s)...")
-        self.generate_all()
-        
-        print("\n🇨🇳 中国大陆 (高速+中速>500KB/s)...")
-        self.generate_china()
-        
-        print("\n🌏 东亚 (港澳台+日韩+东南亚, 仅高速>1MB/s)...")
-        self.generate_east_asia()
-        
-        print("\n🌍 海外高速 (除大陆外所有地区, 仅高速>1MB/s)...")
-        self.generate_overseas_highspeed()
-        
-        print("\n🎬 飞牛优化版...")
-        self.generate_feiniu()
-        
-        print("\n📂 按类别分组...")
-        self.generate_by_category()
-        
-        # 清理旧文件（保留需要的m3u文件）
-        self._cleanup()
-        
-        print(f"\n{'='*60}")
-        print(f"✅ 全部完成!")
-        self._print_summary()
-        print(f"{'='*60}\n")
-    
-    def _cleanup(self):
-        """清理output目录，只保留需要的m3u文件和JSON数据文件"""
-        keep_files = {
-            'all.m3u', 'china.m3u', 'east_asia.m3u', 'overseas_highspeed.m3u',
-            'feiniu.m3u',
-            'category_新闻.m3u', 'category_体育.m3u', 'category_影视.m3u',
-            'category_综艺.m3u', 'category_少儿.m3u', 'category_音乐.m3u',
-            'category_纪录片.m3u', 'category_教育.m3u', 'category_综合.m3u',
-            'all_channels.json', 'valid_channels_latest.json', 'stats.json'
-        }
-        
-        for f in os.listdir('output'):
-            if f not in keep_files and not f.startswith('valid_channels_'):
-                os.remove(os.path.join('output', f))
-    
-    def _print_summary(self):
-        """打印输出文件摘要"""
-        print(f"\n📁 输出文件:")
-        files = sorted([f for f in os.listdir('output') if f.endswith('.m3u')])
-        for f in files:
-            filepath = os.path.join('output', f)
-            with open(filepath, 'r', encoding='utf-8') as fh:
-                content = fh.read()
-                count = content.count('#EXTINF:')
-            size = os.path.getsize(filepath)
-            print(f"   {f}: {count} 个频道 ({size/1024:.1f}KB)")
+from common import REPO_ROOT, clean_name, load_config, norm_key
+
+OUTPUT_DIR = os.path.join(REPO_ROOT, "output")
+BEIJING_TZ = timezone(timedelta(hours=8))
+_CCTV_RE = re.compile(r"^CCTV[- ]?(\d{1,2})\+?$", re.I)
+_SATELLITE_RE = re.compile(r"卫视")
 
 
-if __name__ == '__main__':
+def now_str():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def load_json(path, default):
+    if not os.path.exists(path):
+        return default
     try:
-        generator = M3UGenerator()
-        generator.run()
-    except Exception as e:
-        print(f"❌ 错误: {e}")
-        import traceback
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (ValueError, OSError):
+        return default
+
+
+def epg_id(ch, tvg_ids_by_name):
+    """优先级：源自带 tvg-id > 名称精确映射 > CCTV 正则。"""
+    if ch.get("tvg_id"):
+        return ch["tvg_id"]
+    name = clean_name(ch.get("name", ""))
+    if name in tvg_ids_by_name:
+        return tvg_ids_by_name[name]
+    m = _CCTV_RE.match(name)
+    if m:
+        return f"CCTV{m.group(1)}"
+    return ""
+
+
+def tier_of(ch, tiers):
+    speed = ch.get("speed_kbps", 0)
+    if ch.get("codec_type") == "audio" and ch.get("status") == "success" and speed >= 32:
+        return "low"  # 纯音频（广播）源：只需 ≥32KB/s 就算可用
+    if speed >= tiers["high"]:
+        return "high"
+    if speed >= tiers["medium"]:
+        return "medium"
+    if speed >= tiers["low"]:
+        return "low"
+    return "below"
+
+
+def write_m3u(path, list_name, items, epg_url, when):
+    lines = ["#EXTM3U"]
+    if epg_url:
+        lines[0] += f' x-tvg-url="{epg_url}"'
+    lines.append(f"#PLAYLIST:{list_name}")
+    lines.append(f"#Generated: {when}")
+    lines.append(f"#Channels: {len(items)}")
+    for ch in items:
+        attrs = []
+        tid = ch.get("tvg_id", "")
+        if tid:
+            attrs.append(f'tvg-id="{tid}"')
+        if ch.get("logo"):
+            attrs.append(f'tvg-logo="{ch["logo"]}"')
+        attrs.append(f'group-title="{ch.get("category", "综合")}"')
+        lines.append(f"#EXTINF:-1 {' '.join(attrs)},{ch['name_clean']}")
+        lines.append(ch["url"])
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+def main():
+    cfg = load_config()
+    tiers = cfg.get("speed_tiers", {"high": 1000, "medium": 500, "low": 150})
+    out_cfg = cfg.get("output_settings", {})
+    backup_n = int(out_cfg.get("backup_per_channel", 3))
+    abs_min = int(os.environ.get("OUTPUT_MIN_VALID", out_cfg.get("absolute_min_valid", 50)))
+    min_ratio = float(os.environ.get("OUTPUT_GUARD_RATIO", out_cfg.get("guard_ratio", 0.5)))
+    epg_url = out_cfg.get("epg_url", "")
+    feiniu_cfg = cfg.get("feiniu_settings", {})
+
+    channels = load_json(os.path.join(OUTPUT_DIR, "channels.json"), {})
+    channel_list = channels.get("channels", []) if isinstance(channels, dict) else channels
+    probe = load_json(os.path.join(OUTPUT_DIR, "probe.json"), {})
+    state = load_json(os.path.join(OUTPUT_DIR, "state.json"), {})
+    epg_map = load_json(os.path.join(REPO_ROOT, "config", "epg_ids.json"), {})
+    tvg_ids_by_name = {clean_name(k): v for k, v in epg_map.items()}
+
+    now = datetime.now(timezone.utc)
+    now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    ch_state = state.get("channels", {})
+    prev_valid = int(state.get("last_valid_count", 0))
+
+    # ---- 合并测速结果 + 更新 fail_count 状态
+    valid = 0
+    source_valid = defaultdict(int)
+    source_total = defaultdict(int)
+    for ch in channel_list:
+        url = ch.get("url", "")
+        src = ch.get("source_name", "?")
+        source_total[src] += 1
+        pr = probe.get(url)
+        st = ch_state.setdefault(url, {"fail_count": 0, "last_seen": "", "best_speed_kbps": 0})
+        if pr and pr.get("status") == "success":
+            ch.update({
+                "status": "success",
+                "speed_kbps": pr.get("speed_kbps", 0),
+                "bitrate_kbps": pr.get("bitrate_kbps", 0),
+                "bytes": pr.get("bytes", 0),
+                "duration_s": pr.get("duration_s", 0),
+                "codec": pr.get("codec", ""),
+                "codec_type": pr.get("codec_type", ""),
+                "width": pr.get("width"),
+                "height": pr.get("height"),
+            })
+            st["fail_count"] = 0
+            st["best_speed_kbps"] = max(st.get("best_speed_kbps", 0), pr.get("speed_kbps", 0))
+            valid += 1
+            source_valid[src] += 1
+        elif pr:
+            ch["status"] = pr.get("status", "failed")
+            ch["probe_note"] = pr.get("note", "")
+            st["fail_count"] = st.get("fail_count", 0) + 1
+        else:
+            ch["status"] = "untested"
+        st["last_seen"] = now_iso
+
+    # ---- 守护：异常时立即中止，不写任何列表文件
+    if prev_valid > 0 and valid < prev_valid * min_ratio:
+        print(f"❌ 守护触发: 有效 {valid} < 上次 {prev_valid} × {min_ratio}，"
+              f"疑似异常，跳过发布", file=sys.stderr)
+        sys.exit(2)
+    if valid < abs_min:
+        print(f"❌ 守护触发: 有效 {valid} < 绝对下限 {abs_min}，跳过发布", file=sys.stderr)
+        sys.exit(2)
+
+    # ---- 频道池：非候选、非广播源、已测成功、有名称
+    exclude_sources = {s.get("name") for s in cfg.get("sources", []) if s.get("exclude_from_lists")}
+    pool = []
+    for ch in channel_list:
+        if ch.get("is_candidate") or ch.get("source_name") in exclude_sources:
+            continue
+        if ch.get("status") != "success":
+            continue
+        name = clean_name(ch.get("name", ""))
+        key = norm_key(name)
+        if not key or len(key) < 2 or name.lower() == "unknown":
+            continue
+        ch["name_clean"] = name
+        ch["key"] = key
+        ch["tier"] = tier_of(ch, tiers)
+        ch["tvg_id"] = epg_id(ch, tvg_ids_by_name)
+        pool.append(ch)
+
+    # ---- 去重：每频道保留 backup_n 个源（按速度排序，主+备）
+    by_key = defaultdict(list)
+    for ch in pool:
+        by_key[ch["key"]].append(ch)
+    for key, items in by_key.items():
+        items.sort(key=lambda x: (x.get("speed_kbps", 0), x.get("bitrate_kbps", 0)),
+                   reverse=True)
+        by_key[key] = items[:backup_n]
+    deduped = [c for items in by_key.values() for c in items]
+
+    def stable_sort(items):
+        return sorted(items, key=lambda x: (x["key"], x.get("region", ""),
+                                           -x.get("speed_kbps", 0)))
+
+    # ---- 各列表
+    lists = {}
+    lists["all"] = stable_sort([c for c in deduped if c["tier"] in ("high", "medium", "low")])
+    lists["china"] = stable_sort([c for c in deduped
+                                  if c.get("region") == "china" and c["tier"] in ("high", "medium")])
+    ea_regions = {"hongkong", "taiwan", "macau", "japan", "korea", "southeast_asia"}
+    lists["east_asia"] = stable_sort([c for c in deduped
+                                      if c.get("region") in ea_regions and c["tier"] == "high"])
+    lists["overseas_highspeed"] = stable_sort([c for c in deduped
+                                               if c.get("region") != "china" and c["tier"] == "high"])
+    for cat in ["新闻", "体育", "影视", "综艺", "少儿", "音乐", "纪录片", "教育", "综合"]:
+        lists[f"category_{cat}"] = stable_sort([c for c in deduped if c.get("category") == cat])
+
+    # ---- 飞牛精选：每频道 1 个源
+    feiniu_tiers = set(feiniu_cfg.get("china_speed_tier", ["high", "medium"])) | \
+                   set(feiniu_cfg.get("overseas_speed_tier", ["high"]))
+    feiniu_pool = [c for c in deduped
+                   if c.get("region") in feiniu_cfg.get("target_regions", [])
+                   and c["tier"] in feiniu_tiers]
+    by_key_f = {}
+    for c in feiniu_pool:
+        cur = by_key_f.get(c["key"])
+        if cur is None or c.get("speed_kbps", 0) > cur.get("speed_kbps", 0):
+            by_key_f[c["key"]] = c
+    feiniu_pool = list(by_key_f.values())
+
+    cctv = [c for c in feiniu_pool if c.get("region") == "china" and "CCTV" in c["key"]]
+    cctv.sort(key=lambda x: (int(re.sub(r"\D", "", x["key"]) or 999), x["key"]))
+    sats = [c for c in feiniu_pool
+            if c.get("region") == "china" and _SATELLITE_RE.search(c["name_clean"])]
+    sat_order = feiniu_cfg.get("china_satellite_selection", [])
+    sat_rank = {clean_name(s): i for i, s in enumerate(sat_order)}
+    sats.sort(key=lambda x: (sat_rank.get(x["name_clean"], 999), -x.get("speed_kbps", 0)))
+    rest = [c for c in feiniu_pool if c not in cctv and c not in sats]
+    rest.sort(key=lambda x: -x.get("speed_kbps", 0))
+    cap = int(feiniu_cfg.get("max_total_channels", 250))
+    lists["feiniu"] = (cctv + sats + rest)[:cap]
+
+    # ---- 写文件
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    for name, items in lists.items():
+        fname = "feiniu.m3u" if name == "feiniu" else f"{name}.m3u"
+        write_m3u(os.path.join(OUTPUT_DIR, fname), name, items, epg_url, now_iso)
+
+    # ---- stats
+    tier_counts = defaultdict(int)
+    for c in pool:
+        tier_counts[c["tier"]] += 1
+    region_stats = defaultdict(int)
+    for c in pool:
+        region_stats[c.get("region", "other")] += 1
+    cat_stats = defaultdict(int)
+    for c in pool:
+        cat_stats[c.get("category", "综合")] += 1
+    speeds = [c.get("speed_kbps", 0) for c in pool]
+    source_yield = {s: {"valid": source_valid.get(s, 0), "total": source_total.get(s, 0),
+                        "yield": round(source_valid.get(s, 0) / max(source_total.get(s, 0), 1), 3)}
+                    for s in source_total}
+    stats = {
+        "generated_at": now_iso,
+        "generated_at_beijing": now.astimezone(BEIJING_TZ).strftime("%Y-%m-%d %H:%M:%S"),
+        "valid_count": valid,
+        "tested_count": len(channel_list),
+        "success_rate": round(valid / max(len(channel_list), 1), 4),
+        "avg_speed_kbps": round(sum(speeds) / max(len(speeds), 1), 1),
+        "tier_counts": dict(tier_counts),
+        "region_stats": dict(region_stats),
+        "category_stats": dict(cat_stats),
+        "lists": {n: len(items) for n, items in lists.items()},
+        "source_yield": source_yield,
+    }
+    with open(os.path.join(OUTPUT_DIR, "stats.json"), "w", encoding="utf-8") as f:
+        json.dump(stats, f, ensure_ascii=False, indent=1)
+
+    # ---- state
+    state["last_valid_count"] = valid
+    state["last_run"] = now_iso
+    state["channels"] = ch_state
+    with open(os.path.join(OUTPUT_DIR, "state.json"), "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False)
+
+    print(f"✅ 生成完成: all={len(lists['all'])} china={len(lists['china'])} "
+          f"east_asia={len(lists['east_asia'])} overseas={len(lists['overseas_highspeed'])} "
+          f"feiniu={len(lists['feiniu'])} 有效={valid}/{len(channel_list)}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception:  # noqa: BLE001
         traceback.print_exc()
-        sys.exit(1)
+        sys.exit(2)

@@ -1,0 +1,8 @@
+# 产物与临时文件（不进入 main 分支）
+output/
+gh-pages-wt/
+__pycache__/
+*.pyc
+*.ts
+.pytest_cache/
+.env

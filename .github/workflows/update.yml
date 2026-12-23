@@ -1,10 +1,10 @@
-name: Auto Update IPTV Sources
+name: IPTV Auto Update
 
 on:
   schedule:
-    # 北京时间 8:00 快速更新
+    # 北京时间 08:00 快速更新（复用上轮采集结果，只重测速）
     - cron: '0 0 * * *'
-    # 北京时间 18:00 完整更新
+    # 北京时间 18:00 完整更新（重新采集 + 测速）
     - cron: '0 10 * * *'
   workflow_dispatch:
     inputs:
@@ -17,119 +17,108 @@ on:
           - full
           - quick
 
+concurrency:
+  group: iptv-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  CN_PROBE_URL: ${{ secrets.CN_PROBE_URL }}
+  CN_PROBE_TOKEN: ${{ secrets.CN_PROBE_TOKEN }}
+
 jobs:
-  # ==================== 快速更新（8:00） ====================
-  quick-update:
-    if: github.event.schedule == '0 0 * * *' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'quick')
+  update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    
+    timeout-minutes: 45
+
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-    
-    - name: Setup Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.10'
-        cache: 'pip'
-    
-    - name: Install dependencies
-      run: pip install requests
-    
-    - name: Create output directory
-      run: mkdir -p output
-    
-    - name: Quick test speed
-      run: |
-        echo "🚀 快速更新 (北京时间 8:00)"
-        echo "测速预计需要 8-12 分钟..."
-        python scripts/test_speed_fast.py
-      timeout-minutes: 15
-    
-    - name: Generate M3U files
-      if: success() || steps.quick_test.outcome == 'success'
-      run: |
-        python scripts/generate_m3u.py
-      timeout-minutes: 3
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
-    - name: Update README          # ← 新增
-      run: python scripts/update_readme.py
-      timeout-minutes: 1
-      
-    - name: Commit and push
-      run: |
-        git config --global user.name 'GitHub Actions Bot'
-        git config --global user.email 'actions@github.com'
-        git add output/ README.md
-        if git diff --quiet && git diff --staged --quiet; then
-          echo "无变更"
-        else
-          git commit -m "⚡ 快速更新 [$(TZ='Asia/Shanghai' date +'%m-%d %H:%M')]"
-          git push
-        fi
+      - name: 判断模式
+        id: mode
+        run: |
+          echo "mode=${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '0 0 * * *' && 'quick' || 'full') }}" >> "$GITHUB_OUTPUT"
 
-  # ==================== 完整更新（18:00） ====================
-  full-update:
-    if: github.event.schedule == '0 10 * * *' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'full')
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    
-    steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-    
-    - name: Setup Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.10'
-        cache: 'pip'
-    
-    - name: Install dependencies
-      run: pip install requests
-    
-    - name: Create output directory
-      run: mkdir -p output
-    
-    - name: Collect IPTV sources
-      run: |
-        echo "📡 完整更新 (北京时间 18:00)"
-        echo "Step 1/4: 采集直播源..."
-        python scripts/collect.py
-      timeout-minutes: 5
-    
-    - name: Test channel speed
-      run: |
-        echo "Step 2/4: 测速 (预计 10-15 分钟)..."
-        python scripts/test_speed_fast.py
-      timeout-minutes: 20
-    
-    - name: Generate M3U files
-      run: |
-        echo "Step 3/4: 生成播放列表..."
-        python scripts/generate_m3u.py
-      timeout-minutes: 3
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
 
-    - name: Update README          # ← 新增
-      run: python scripts/update_readme.py
-      timeout-minutes: 1
-      
-    - name: Commit and push
-      run: |
-        git config --global user.name 'GitHub Actions Bot'
-        git config --global user.email 'actions@github.com'
-        git add output/ README.md
-        if git diff --quiet && git diff --staged --quiet; then
-          echo "无变更"
-        else
-          git commit -m "📡 完整更新 [$(TZ='Asia/Shanghai' date +'%m-%d %H:%M')]"
-          git push
-        fi
-    
-    - name: Upload artifacts
-      if: failure()
-      uses: actions/upload-artifact@v4
-      with:
-        name: debug-output
-        path: output/
-        retention-days: 3
+      - name: 安装依赖（ffmpeg + python 包）
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt
+
+      - name: 恢复上次状态（gh-pages 分支：state/channels）
+        run: |
+          mkdir -p output
+          base="https://raw.githubusercontent.com/${{ github.repository }}/gh-pages"
+          curl -sfL -o output/state.json "$base/state.json" || echo "无历史 state.json"
+          if [ "${{ steps.mode.outputs.mode }}" = "quick" ]; then
+            curl -sfL -o output/channels.json "$base/channels.json" || echo "无历史 channels.json（quick 模式将失败）"
+          fi
+          ls -la output || true
+
+      - name: 采集直播源
+        if: steps.mode.outputs.mode == 'full'
+        run: python scripts/collect.py
+        timeout-minutes: 8
+
+      - name: 测速（有 CN_PROBE_URL 走国内节点，否则本机 ffmpeg 真实拉流）
+        run: |
+          echo "模式: ${{ steps.mode.outputs.mode }}"
+          if [ -n "$CN_PROBE_URL" ]; then
+            echo "🌏 使用国内测速节点: $CN_PROBE_URL"
+          else
+            echo "⚠️ 未配置 CN_PROBE_URL，使用 GitHub runner 本地测速（对国内源参考价值有限，建议按 deploy/cn-probe/README.md 部署）"
+          fi
+          python scripts/probe.py --input output/channels.json --output output/probe.json --threads 48
+        timeout-minutes: 30
+
+      - name: 源健康管理（自动停用死源/候选转正）
+        if: steps.mode.outputs.mode == 'full'
+        run: python scripts/update_sources.py
+
+      - name: 生成播放列表（含失败守护：有效数骤降则中止）
+        run: python scripts/generate_m3u.py
+        timeout-minutes: 5
+
+      - name: 更新 README
+        run: python scripts/update_readme.py
+        timeout-minutes: 1
+
+      - name: 提交到 main（仅 config/README，带重试）
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for i in 1 2 3; do
+            git add config/ README.md
+            if git diff --cached --quiet; then
+              echo "main 无变更"
+              break
+            fi
+            git commit -m "${{ steps.mode.outputs.mode == 'quick' && '⚡' || '📡' }} 更新 [$(TZ='Asia/Shanghai' date +'%m-%d %H:%M')]"
+            if git pull --rebase origin main && git push; then
+              break
+            fi
+            sleep 5
+          done
+
+      - name: 发布产物到 gh-pages（force-orphan 单 commit，不膨胀历史）
+        run: bash scripts/publish.sh
+        timeout-minutes: 3
+
+      - name: 上传调试产物
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-output
+          path: output/
+          retention-days: 3

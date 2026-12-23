@@ -1,149 +1,102 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-自动更新README.md
-读取output目录下的m3u文件统计信息，更新README
-"""
+"""更新 README 中的统计占位符（列表链接表/统计表/源健康表/更新时间）。"""
 
-import os
-import re
 import json
-from datetime import datetime, timezone, timedelta
+import os
 
-def count_channels(m3u_file):
-    """统计m3u文件中的频道数"""
-    try:
-        with open(m3u_file, 'r', encoding='utf-8') as f:
-            content = f.read()
-        return content.count('#EXTINF:')
-    except:
+from common import REPO_ROOT
+
+OUTPUT_DIR = os.path.join(REPO_ROOT, "output")
+README = os.path.join(REPO_ROOT, "README.md")
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "Alan08Xb/IPTV-sources")
+BASE = f"https://raw.githubusercontent.com/{REPO}/gh-pages"
+
+LIST_META = [
+    ("feiniu.m3u", "🎬 飞牛优化版", "**飞牛影视推荐**", "每频道 1 个最快源"),
+    ("china.m3u", "🇨🇳 中国大陆", "国内频道", "高速+中速(≥500KB/s)"),
+    ("all.m3u", "📦 完整版", "全部可用频道", "全部频道(≥150KB/s)"),
+    ("east_asia.m3u", "🌏 东亚", "港澳台+日韩+东南亚", "仅高速(≥1000KB/s)"),
+    ("overseas_highspeed.m3u", "🌍 海外高速", "除大陆外所有地区", "仅高速(≥1000KB/s)"),
+]
+CAT_NAMES = {
+    "新闻": "📰", "体育": "⚽", "影视": "🎬", "综艺": "🎭",
+    "少儿": "🧒", "音乐": "🎵", "纪录片": "🎥", "教育": "📚", "综合": "📺",
+}
+
+
+def esc(s):
+    return str(s).replace("|", "\\|")
+
+
+def main():
+    stats_path = os.path.join(OUTPUT_DIR, "stats.json")
+    if not os.path.exists(stats_path):
+        print("无 stats.json，跳过 README 更新")
         return 0
+    with open(stats_path, encoding="utf-8") as f:
+        stats = json.load(f)
+    with open(README, encoding="utf-8") as f:
+        md = f.read()
 
-def get_file_size(m3u_file):
-    """获取文件大小(KB)"""
+    # 列表链接表
+    rows = ["| 类型 | 链接 | 适用场景 | 频道数 |", "|---|---|---|---|"]
+    for fname, emoji, desc, note in LIST_META:
+        count = stats.get("lists", {}).get(fname[:-4], "-")
+        rows.append(f"| {emoji} {esc(desc)} | [`{fname}`]({BASE}/{fname}) | {esc(note)} | {count} |")
+    for cat, emoji in CAT_NAMES.items():
+        count = stats.get("lists", {}).get(f"category_{cat}", "-")
+        rows.append(f"| {emoji} {esc(cat)}频道 | [`category_{cat}.m3u`]({BASE}/category_{cat}.m3u) | 按类别分组 | {count} |")
+    md = md.replace("<!-- LIST_TABLE -->", "\n".join(rows))
+
+    # 统计表
+    lists = stats.get("lists", {})
+    region = stats.get("region_stats", {})
+    cats = stats.get("category_stats", {})
+    tier = stats.get("tier_counts", {})
+    valid = stats.get("valid_count", "-")
+    tested = stats.get("tested_count", "-")
+    rate = stats.get("success_rate", 0)
+    rows = [
+        "| 指标 | 数值 |",
+        "|---|---|",
+        f"| 有效频道（真实拉流验证通过） | {valid} / {tested}（{rate * 100:.1f}%） |",
+        f"| 完整版条目数（每频道最多 3 个主/备源） | {lists.get('all', '-')} |",
+        f"| 平均吞吐 | {stats.get('avg_speed_kbps', 0):.0f} KB/s |",
+        f"| 高速(≥1000KB/s)/中速(≥500)/低速(≥150) | {tier.get('high', 0)}/{tier.get('medium', 0)}/{tier.get('low', 0)} |",
+        f"| 地区分布 | {('、'.join(f'{k}:{v}' for k, v in sorted(region.items(), key=lambda x: -x[1]))) or '-'} |",
+        f"| 类别分布 | {('、'.join(f'{k}:{v}' for k, v in sorted(cats.items(), key=lambda x: -x[1]))) or '-'} |",
+    ]
+    md = md.replace("<!-- STATS -->", "\n".join(rows))
+
+    # 源健康表
+    sy = stats.get("source_yield", {})
+    ranked = sorted(sy.items(), key=lambda x: -x[1].get("yield", 0))
+    rows = ["| 源 | 有效/总数 | 有效率 |", "|---|---|---|"]
+    for name, info in ranked[:8]:
+        rows.append(f"| {esc(name)} | {info['valid']}/{info['total']} | {info['yield'] * 100:.0f}% |")
+    dead = [n for n, i in ranked if i.get("valid", 0) == 0]
+    if dead:
+        rows.append(f"| 本次无效源 | {esc('、'.join(dead[:10]))} | 0% |")
+    md = md.replace("<!-- SOURCE_HEALTH -->", "\n".join(rows))
+
+    # 最后更新时间（北京时间）
+    beijing = stats.get("generated_at_beijing", "-")
+    md = md.replace("<!-- LAST_UPDATE -->", beijing)
+
+    with open(README, "w", encoding="utf-8") as f:
+        f.write(md)
+    print(f"✅ README 更新完成（北京 {beijing}）")
+    return 0
+
+
+if __name__ == "__main__":
     try:
-        return os.path.getsize(m3u_file) / 1024
-    except:
-        return 0
-
-def load_stats():
-    """加载统计信息"""
-    try:
-        with open('output/stats.json', 'r', encoding='utf-8') as f:
-            return json.load(f)
-    except:
-        return {}
-
-def generate_stats_section():
-    """生成统计表格"""
-    output_dir = 'output'
-    
-    files = {
-        'all.m3u': ('📦 完整版', '全部频道(>150KB/s)'),
-        'china.m3u': ('🇨🇳 中国大陆', '高速+中速(>500KB/s)'),
-        'east_asia.m3u': ('🌏 东亚', '港澳台+日韩+东南亚(>1MB/s)'),
-        'overseas_highspeed.m3u': ('🌍 海外高速', '除大陆外所有地区(>1MB/s)'),
-        'feiniu.m3u': ('🎬 飞牛优化版', '精选频道'),
-        'category_新闻.m3u': ('📰 新闻', '新闻频道'),
-        'category_体育.m3u': ('⚽ 体育', '体育频道'),
-        'category_影视.m3u': ('🎬 影视', '影视频道'),
-        'category_综艺.m3u': ('🎭 综艺', '综艺频道'),
-        'category_少儿.m3u': ('🧒 少儿', '少儿频道'),
-        'category_音乐.m3u': ('🎵 音乐', '音乐频道'),
-        'category_纪录片.m3u': ('🎥 纪录片', '纪录片频道'),
-        'category_教育.m3u': ('📚 教育', '教育频道'),
-        'category_综合.m3u': ('📺 综合', '综合频道'),
-    }
-    
-    lines = []
-    lines.append("| 播放列表 | 说明 | 频道数 | 文件大小 |")
-    lines.append("|----------|------|--------|----------|")
-    
-    total_channels = 0
-    for filename, (emoji_name, desc) in files.items():
-        filepath = os.path.join(output_dir, filename)
-        if os.path.exists(filepath):
-            count = count_channels(filepath)
-            size = get_file_size(filepath)
-            total_channels += count
-            link = f"[{emoji_name}](https://raw.githubusercontent.com/Alan08Xb/IPTV-sources/main/output/{filename})"
-            lines.append(f"| {link} | {desc} | {count} | {size:.0f}KB |")
-    
-    stats = load_stats()
-    if stats:
-        lines.append(f"\n> 📊 测速统计: 总测试 {stats.get('total_tested', '?')} 个 | "
-                     f"有效 {stats.get('valid_count', '?')} 个 | "
-                     f"成功率 {stats.get('success_rate', '?')} | "
-                     f"平均速度 {stats.get('avg_speed', 0):.0f}KB/s")
-    
-    return '\n'.join(lines)
-
-def generate_usage_section():
-    """生成使用说明"""
-    return """## 📥 播放列表链接
-
-| 类型 | 链接 | 适用场景 |
-|------|------|----------|
-| 🎬 飞牛优化版 | `https://raw.githubusercontent.com/Alan08Xb/IPTV-sources/main/output/feiniu.m3u` | **飞牛影视推荐** |
-| 🇨🇳 中国大陆 | `https://raw.githubusercontent.com/Alan08Xb/IPTV-sources/main/output/china.m3u` | 国内频道 |
-| 📦 完整版 | `https://raw.githubusercontent.com/Alan08Xb/IPTV-sources/main/output/all.m3u` | 全部可用频道 |
-| 🌍 海外高速 | `https://raw.githubusercontent.com/Alan08Xb/IPTV-sources/main/output/overseas_highspeed.m3u` | 海外高速频道 |
-
-### 🖥️ 飞牛影视配置
-1. 打开飞牛影视 → 设置 → 直播源管理
-2. 添加M3U8源，填入飞牛优化版链接
-3. 保存刷新即可"""
-
-def update_readme():
-    """主函数：更新README"""
-    readme_path = 'README.md'
-    
-    # 读取现有README
-    if os.path.exists(readme_path):
-        with open(readme_path, 'r', encoding='utf-8') as f:
-            readme = f.read()
-    else:
-        readme = ""
-    
-    # 生成统计部分
-    stats_section = generate_stats_section()
-    usage_section = generate_usage_section()
-    
-    # 获取北京时间
-    beijing_tz = timezone(timedelta(hours=8))
-    now = datetime.now(beijing_tz).strftime('%Y-%m-%d %H:%M:%S')
-    
-    # 构建新README
-    new_readme = f"""# 📺 IPTV 自动更新直播源
-
-> 🌐 自动采集、筛选、测速的IPTV直播源合集  
-> ⚡ 每日两次更新（08:00 快速测速 / 18:00 完整采集）  
-> 📅 最后更新: {now} (北京时间)
-
-## ✨ 特性
-
-- 🔄 **全自动更新**：每天两次自动采集和测速
-- 🧪 **自动测速**：多线程测速，剔除失效和低速节点
-- 🧹 **智能去重**：同名频道只保留最快源
-- 📊 **速度分层**：高速(>1MB/s)、中速(>500KB/s)、低速(>150KB/s)
-- 🚀 **飞牛优化**：专为飞牛影视定制的精选列表
-
-{usage_section}
-
-## 📊 频道统计
-
-{stats_section}
-
-## ⚠️ 免责声明
-
-> 本项目仅供学习研究使用，所有源均来自网络公开资源。请勿用于商业用途，如有侵权请联系删除。
-"""
-    
-    # 写入README
-    with open(readme_path, 'w', encoding='utf-8') as f:
-        f.write(new_readme)
-    
-    print(f"✅ README.md 已更新 ({now})")
-
-if __name__ == '__main__':
-    update_readme()
+        main()
+    except SystemExit:
+        raise
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        raise SystemExit(1) from e
