@@ -6,8 +6,9 @@
       "type": "m3u",
       "region": "global",
       "priority": 1,
-      "enabled": true,
-      "comment": "全球频道，更新频繁（原 global.m3u 已 404，改 index.m3u）"
+      "enabled": false,
+      "comment": "全球频道，更新频繁（原 global.m3u 已 404，改 index.m3u）",
+      "disabled_reason": "连续3次低产(yield<0.05)"
     },
     {
       "name": "fanmingming-ipv6",
@@ -24,8 +25,9 @@
       "type": "m3u",
       "region": "china",
       "priority": 1,
-      "enabled": true,
-      "comment": "IPv4源（原 v4.m3u 已 404，改 itv.m3u）"
+      "enabled": false,
+      "comment": "IPv4源（原 v4.m3u 已 404，改 itv.m3u）",
+      "disabled_reason": "连续3次低产(yield<0.05)"
     },
     {
       "name": "iptv-org-main",
@@ -141,8 +143,9 @@
       "type": "m3u",
       "region": "china",
       "priority": 1,
-      "enabled": true,
-      "comment": "卫视地方台"
+      "enabled": false,
+      "comment": "卫视地方台",
+      "disabled_reason": "连续3次低产(yield<0.05)"
     },
     {
       "name": "YanG-1989-radio",
@@ -178,8 +181,9 @@
       "type": "txt",
       "region": "china",
       "priority": 2,
-      "enabled": true,
-      "comment": "TXT格式源"
+      "enabled": false,
+      "comment": "TXT格式源",
+      "disabled_reason": "连续3次低产(yield<0.05)"
     },
     {
       "name": "m3u8-zone",
@@ -196,8 +200,9 @@
       "type": "m3u",
       "region": "china",
       "priority": 2,
-      "enabled": true,
-      "comment": "BurningC4国内源"
+      "enabled": false,
+      "comment": "BurningC4国内源",
+      "disabled_reason": "连续3次低产(yield<0.05)"
     },
     {
       "name": "Kimentanm-iptv",
