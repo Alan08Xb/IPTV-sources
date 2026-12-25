@@ -1,0 +1,35 @@
+{
+ "source": "xNAS-cn-probe (fnOS 本地 cron，国内家宽视角)",
+ "host": "xnas-probe",
+ "generated_at": "2026-12-25T02:09:37Z",
+ "generated_at_beijing": "2026-12-25 10:09:37",
+ "tested_count": 13821,
+ "valid_count": 6352,
+ "success_rate": 0.4596,
+ "actions_baseline_valid": 9612,
+ "m3u_generated": true,
+ "probe_elapsed_s": 4154,
+ "threads": 28,
+ "tier_counts": {
+  "high": 4029,
+  "medium": 1535,
+  "low": 711,
+  "below": 75
+ },
+ "lists": {
+  "all": 6054,
+  "china": 846,
+  "east_asia": 63,
+  "overseas_highspeed": 3125,
+  "category_新闻": 320,
+  "category_体育": 138,
+  "category_影视": 194,
+  "category_综艺": 69,
+  "category_少儿": 86,
+  "category_音乐": 65,
+  "category_纪录片": 53,
+  "category_教育": 0,
+  "category_综合": 5204,
+  "feiniu": 250
+ }
+}

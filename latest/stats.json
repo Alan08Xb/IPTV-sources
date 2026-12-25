@@ -1,0 +1,102 @@
+{
+ "generated_at": "2026-12-25T02:09:36Z",
+ "generated_at_beijing": "2026-12-25 10:09:36",
+ "valid_count": 6352,
+ "tested_count": 13821,
+ "success_rate": 0.4596,
+ "avg_speed_kbps": 2131.0,
+ "tier_counts": {
+  "high": 4029,
+  "medium": 1535,
+  "low": 711,
+  "below": 75
+ },
+ "region_stats": {
+  "china": 1078,
+  "other": 5024,
+  "usa": 138,
+  "southeast_asia": 62,
+  "japan": 12,
+  "korea": 25,
+  "hongkong": 7,
+  "taiwan": 4
+ },
+ "category_stats": {
+  "综合": 5412,
+  "新闻": 320,
+  "少儿": 93,
+  "纪录片": 58,
+  "音乐": 65,
+  "影视": 195,
+  "体育": 138,
+  "综艺": 69
+ },
+ "lists": {
+  "all": 6054,
+  "china": 846,
+  "east_asia": 63,
+  "overseas_highspeed": 3125,
+  "category_新闻": 320,
+  "category_体育": 138,
+  "category_影视": 194,
+  "category_综艺": 69,
+  "category_少儿": 86,
+  "category_音乐": 65,
+  "category_纪录片": 53,
+  "category_教育": 0,
+  "category_综合": 5204,
+  "feiniu": 250
+ },
+ "source_yield": {
+  "fanmingming-global": {
+   "valid": 1,
+   "total": 93,
+   "yield": 0.011
+  },
+  "fanmingming-ipv6": {
+   "valid": 11,
+   "total": 82,
+   "yield": 0.134
+  },
+  "fanmingming-v4": {
+   "valid": 0,
+   "total": 188,
+   "yield": 0.0
+  },
+  "iptv-org-main": {
+   "valid": 5262,
+   "total": 11176,
+   "yield": 0.471
+  },
+  "YanG-1989": {
+   "valid": 0,
+   "total": 123,
+   "yield": 0.0
+  },
+  "ssili126-tv": {
+   "valid": 0,
+   "total": 6,
+   "yield": 0.0
+  },
+  "BurningC4-IPTV": {
+   "valid": 2,
+   "total": 58,
+   "yield": 0.034
+  },
+  "Kimentanm-iptv": {
+   "valid": 39,
+   "total": 115,
+   "yield": 0.339
+  },
+  "cs3306-IPTV-Sources": {
+   "valid": 705,
+   "total": 1624,
+   "yield": 0.434
+  },
+  "best-fan-cn_all": {
+   "valid": 332,
+   "total": 356,
+   "yield": 0.933
+  }
+ }
+}
