@@ -1,0 +1,77 @@
+{
+ "generated_at": "2027-01-01T02:14:21Z",
+ "generated_at_beijing": "2027-01-01 10:14:21",
+ "valid_count": 5134,
+ "tested_count": 13087,
+ "success_rate": 0.3923,
+ "avg_speed_kbps": 1741.0,
+ "tier_counts": {
+  "high": 2822,
+  "low": 797,
+  "medium": 1415,
+  "below": 98
+ },
+ "region_stats": {
+  "china": 1090,
+  "other": 3824,
+  "usa": 126,
+  "southeast_asia": 53,
+  "japan": 13,
+  "korea": 17,
+  "hongkong": 6,
+  "taiwan": 3
+ },
+ "category_stats": {
+  "新闻": 300,
+  "综合": 4404,
+  "少儿": 76,
+  "纪录片": 44,
+  "音乐": 46,
+  "影视": 141,
+  "体育": 65,
+  "综艺": 56
+ },
+ "lists": {
+  "all": 4804,
+  "china": 827,
+  "east_asia": 50,
+  "overseas_highspeed": 1985,
+  "category_新闻": 300,
+  "category_体育": 65,
+  "category_影视": 141,
+  "category_综艺": 55,
+  "category_少儿": 72,
+  "category_音乐": 46,
+  "category_纪录片": 40,
+  "category_教育": 0,
+  "category_综合": 4182,
+  "feiniu": 250
+ },
+ "source_yield": {
+  "fanmingming-ipv6": {
+   "valid": 12,
+   "total": 82,
+   "yield": 0.146
+  },
+  "iptv-org-main": {
+   "valid": 4035,
+   "total": 10927,
+   "yield": 0.369
+  },
+  "Kimentanm-iptv": {
+   "valid": 39,
+   "total": 115,
+   "yield": 0.339
+  },
+  "cs3306-IPTV-Sources": {
+   "valid": 695,
+   "total": 1585,
+   "yield": 0.438
+  },
+  "best-fan-cn_all": {
+   "valid": 353,
+   "total": 378,
+   "yield": 0.934
+  }
+ }
+}
